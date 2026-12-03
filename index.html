@@ -5,911 +5,783 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Bigo Star Live - Streamer Gift Rush</title>
+    <title>Bigo Star Live - Idol Stream & Gift Rush</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         html, body {
-            width: 100%;
-            height: 100vh;
-            height: 100dvh;
             margin: 0;
             padding: 0;
+            width: 100%;
+            height: 100dvh;
             overflow: hidden;
             overscroll-behavior: none;
             touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
             -webkit-touch-callout: none;
-            -webkit-tap-highlight-color: transparent;
-            background: #130924;
-            color: #fff;
-            font-family: 'Nunito', sans-serif;
-        }
-        * {
-            box-sizing: border-box;
-            user-select: none;
             -webkit-user-select: none;
-            -webkit-touch-callout: none;
+            user-select: none;
             -webkit-tap-highlight-color: transparent;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090514;
         }
-        h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
+        .font-display {
+            font-family: 'Fredoka', cursive, sans-serif;
         }
-        
-        /* Safe Area Insets for Mobile Notches & Home Bars */
-        .safe-top {
-            padding-top: max(0.5rem, env(safe-area-inset-top));
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.88); }
         }
-        .safe-bottom {
-            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        .live-dot {
+            animation: pulseLive 1.2s infinite ease-in-out;
         }
-
-        /* Custom Animations */
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 65, 166, 0.7)); }
-            50% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(255, 65, 166, 1)); }
+        @keyframes pkPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(244, 63, 94, 0.65); }
+            50% { transform: scale(1.03); box-shadow: 0 0 36px rgba(251, 191, 36, 0.9); }
         }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
+        .pk-alert-card {
+            animation: pkPulse 1.1s infinite ease-in-out;
         }
-        @keyframes pkBannerSlam {
-            0% { transform: scale(2.2) rotate(-4deg); opacity: 0; }
-            60% { transform: scale(0.96) rotate(1.5deg); opacity: 1; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
-        }
-        @keyframes liveDot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-        @keyframes affordableBounce {
-            0%, 100% { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(251, 191, 36, 0.5); }
-            50% { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 14px 2px rgba(251, 191, 36, 0.65); }
-        }
-
-        .animate-pulse-glow { animation: pulseGlow 2s infinite ease-in-out; }
-        .animate-shake { animation: shake 0.35s ease-in-out; }
-        .animate-pk-slam { animation: pkBannerSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        .live-dot { animation: liveDot 1.2s infinite; }
-
-        /* Custom Scrollbar for Chat */
-        #chat-box::-webkit-scrollbar {
-            width: 3px;
-        }
-        #chat-box::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.25);
-            border-radius: 4px;
-        }
-
-        /* Glassmorphism panels */
-        .glass-panel {
-            background: rgba(24, 14, 48, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        .glass-pill {
-            background: rgba(15, 10, 30, 0.72);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
-        
-        /* Thumb-Friendly Upgrade Button Styling */
         .upgrade-btn {
+            transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
             min-height: 52px;
-            touch-action: manipulation;
-            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
-        }
-        .upgrade-btn:not(:disabled) {
-            animation: affordableBounce 2.2s infinite ease-in-out;
         }
         .upgrade-btn:active:not(:disabled) {
-            transform: translateY(3px) scale(0.98);
-            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+            transform: scale(0.95);
         }
         .upgrade-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+            opacity: 0.48;
+            filter: grayscale(0.45);
         }
-
-        #game-canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
-            cursor: crosshair;
+        .safe-top {
+            padding-top: max(0.55rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
         }
     </style>
 </head>
-<body class="w-full h-full flex flex-col overflow-hidden relative">
+<body class="text-white flex flex-col justify-between relative">
 
-    <!-- MAIN GAME CANVAS (Background Room, Animated Girl, Gifts, Particles) -->
-    <canvas id="game-canvas" class="absolute inset-0 z-0"></canvas>
+    <!-- FULLSCREEN INTERACTIVE GAME CANVAS -->
+    <canvas id="gameCanvas" class="fixed inset-0 w-full h-full block z-0"></canvas>
 
-    <!-- TOP STREAM OVERLAY HUD -->
-    <header class="relative z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-4 safe-top pb-1.5 pointer-events-none">
-        <!-- Left: Streamer Profile & Live Badge -->
-        <div class="flex items-center gap-1.5 sm:gap-3 pointer-events-auto min-w-0">
-            <div class="glass-pill flex items-center gap-1.5 sm:gap-2 pr-2.5 sm:pr-3 pl-1 sm:pl-1.5 py-1 rounded-full shadow-lg min-w-0">
-                <div class="relative shrink-0">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-cyan-400 p-0.5">
-                        <div class="w-full h-full rounded-full bg-[#241242] flex items-center justify-center text-base sm:text-xl">🎤</div>
-                    </div>
-                    <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-rose-600 text-[8px] sm:text-[9px] font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider flex items-center gap-0.5 shadow">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>LIVE
-                    </span>
+    <!-- TOP STREAM HUD OVERLAY -->
+    <header class="relative z-20 pointer-events-none safe-top px-3 sm:px-5 flex flex-col gap-1.5">
+        <!-- Row 1: Streamer Badge + Diamonds + Cash Out + Money + Pause + Mute -->
+        <div class="flex items-center justify-between gap-1.5">
+            <!-- Streamer Profile Pill (Tap to edit Streamer & Agency Name) -->
+            <button onclick="window.game && window.game.openProfileModal()" class="pointer-events-auto flex items-center gap-2 bg-slate-950/75 backdrop-blur-md border border-pink-400/35 hover:border-pink-400/70 rounded-full py-1 pl-1.5 pr-3 shadow-lg min-w-0 text-left active:scale-95 transition cursor-pointer" title="Tap to edit Streamer & Agency Name">
+                <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-amber-400 p-0.5 shrink-0">
+                    <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-base">🎤</div>
+                    <span id="level-badge" class="absolute -bottom-1 -right-1 bg-amber-400 text-slate-950 text-[9px] font-extrabold px-1 rounded-full leading-tight">LV.1</span>
                 </div>
-                <div class="min-w-0">
+                <div class="leading-tight truncate">
                     <div class="flex items-center gap-1">
-                        <span class="font-display font-bold text-xs sm:text-sm text-white tracking-wide truncate">Mina_Star</span>
-                        <span id="streamer-lvl-badge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-[9px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full shadow shrink-0">LVL 1</span>
+                        <span id="streamer-name-display" class="font-display font-bold text-xs sm:text-sm text-white truncate">Mina_Star</span>
+                        <span class="text-[10px] text-pink-300/80">✏️</span>
+                        <span class="inline-flex items-center gap-1 bg-rose-600 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full tracking-wider shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white live-dot"></span>LIVE
+                        </span>
                     </div>
-                    <div class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-pink-200 font-semibold">
-                        <span>👁️ <span id="viewer-count">1,240</span></span>
-                        <span class="text-amber-300">🔥 <span id="combo-display">x1.0</span></span>
+                    <div class="text-[10px] text-pink-200/85 font-semibold truncate">
+                        🏢 <span id="agency-name-display" class="text-amber-300">Starlight Agency</span> • 👁️ <span id="viewer-count">1,240</span>
                     </div>
                 </div>
-            </div>
+            </button>
 
-            <!-- Beans / Coins Counter -->
-            <div class="glass-pill flex items-center gap-1.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full shadow-lg border-amber-400/40 shrink-0">
-                <span class="text-base sm:text-xl drop-shadow">💎</span>
-                <div>
-                    <div class="text-[8px] sm:text-[9px] uppercase tracking-wider text-amber-200/80 font-bold leading-none">Beans</div>
-                    <div id="beans-display" class="font-display font-bold text-xs sm:text-lg text-amber-300 leading-tight">0</div>
+            <!-- Diamonds, Exchange Button, Money, Pause & Sound Toggle -->
+            <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <!-- Diamonds Counter -->
+                <div class="bg-slate-950/75 backdrop-blur-md border border-cyan-400/35 rounded-full px-2 sm:px-2.5 py-1.5 flex items-center gap-1 shadow-lg">
+                    <span class="text-xs sm:text-sm">💎</span>
+                    <span id="beans-count" class="font-display font-bold text-xs sm:text-sm text-cyan-300">0</span>
                 </div>
+
+                <!-- Exchange Diamonds to Money Button -->
+                <button id="exchange-btn" onclick="window.game && window.game.exchangeDiamondsToMoney()" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 border border-emerald-200/40 font-display font-bold text-[11px] sm:text-xs text-white shadow-lg active:scale-95 transition disabled:opacity-45 disabled:grayscale cursor-pointer flex items-center gap-1" title="Convert Diamonds into Cash">
+                    <span>💎➔💵</span>
+                    <span class="hidden sm:inline">Cash Out</span>
+                </button>
+
+                <!-- Money / Cash Counter -->
+                <div class="bg-slate-950/75 backdrop-blur-md border border-emerald-400/40 rounded-full px-2 sm:px-2.5 py-1.5 flex items-center gap-1 shadow-lg">
+                    <span class="text-xs sm:text-sm">💵</span>
+                    <span id="money-count" class="font-display font-bold text-xs sm:text-sm text-emerald-300">$0</span>
+                </div>
+
+                <button id="pause-btn" onclick="window.game && window.game.togglePause()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/20 flex items-center justify-center text-xs sm:text-sm active:scale-90 transition cursor-pointer" aria-label="Pause Game" title="Pause / Resume">
+                    ⏸️
+                </button>
+
+                <button id="mute-btn" onclick="window.game && window.game.toggleMute()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/20 flex items-center justify-center text-xs sm:text-sm active:scale-90 transition cursor-pointer" aria-label="Toggle Audio">
+                    🔊
+                </button>
             </div>
         </div>
 
-        <!-- Center: Star Level Progress Bar (Desktop/Tablet) -->
-        <div class="hidden md:flex flex-col items-center w-60 lg:w-80 glass-pill px-4 py-1.5 rounded-full pointer-events-auto">
-            <div class="w-full flex justify-between text-[11px] font-bold text-pink-200 mb-1">
-                <span>⭐ Star Rank Progress</span>
-                <span id="xp-text">0 / 150</span>
+        <!-- Row 2: Star XP Progress Bar & Mood / Combo Badges -->
+        <div class="flex items-center gap-2">
+            <div class="flex-1 bg-slate-950/70 backdrop-blur-md border border-white/15 rounded-full p-1 flex items-center gap-2 shadow">
+                <span class="text-[10px] font-bold text-amber-300 pl-1.5 shrink-0">⭐ STAR</span>
+                <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="xp-bar" class="h-full bg-gradient-to-r from-pink-500 via-purple-400 to-amber-300 rounded-full transition-all duration-200" style="width: 0%;"></div>
+                </div>
+                <span id="xp-text" class="text-[10px] font-bold text-slate-300 pr-1.5 shrink-0">0 / 100</span>
             </div>
-            <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-white/10">
-                <div id="xp-bar" class="h-full bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+
+            <div id="mood-badge" class="hidden bg-rose-600/95 border border-rose-300/40 text-white font-display font-bold text-[11px] px-2.5 py-1 rounded-full shadow-lg shrink-0">
+                😢 Sad (-Gifts)
+            </div>
+
+            <div id="combo-badge" class="hidden bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-display font-bold text-xs px-2.5 py-1 rounded-full shadow-lg shrink-0">
+                1.0x
             </div>
         </div>
 
-        <!-- Right: PK Trigger / Audio Toggle (48px min touch target) -->
-        <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
-            <button id="manual-pk-btn" onclick="game.triggerPKInvite()" class="hidden sm:flex items-center gap-1.5 bg-gradient-to-r from-rose-600 via-pink-600 to-indigo-600 hover:brightness-110 text-white font-display font-bold text-xs sm:text-sm px-3.5 min-h-[44px] rounded-full shadow-lg border border-white/25 transition transform active:scale-95 cursor-pointer">
-                <span>⚔️</span>
-                <span id="pk-btn-label">PK Ready!</span>
-            </button>
-
-            <button id="sound-toggle-btn" onclick="audio.toggleMute()" aria-label="Toggle Sound" class="glass-pill w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-lg sm:text-xl active:scale-90 hover:bg-white/15 transition cursor-pointer" title="Toggle Sound & Singing Synth">
-                🔊
-            </button>
+        <!-- Row 3: Active PK Battle Tug-of-War Bar -->
+        <div id="pk-bar-container" class="hidden bg-slate-950/85 backdrop-blur-md border-2 border-rose-500/70 rounded-2xl p-2 shadow-2xl">
+            <div class="flex items-center justify-between text-[11px] font-extrabold mb-1 px-1">
+                <span class="text-pink-300">👑 <span id="pk-my-name">Mina_Star</span>: <span id="pk-my-score">0</span></span>
+                <span class="bg-rose-600 text-white px-2 py-0.5 rounded-full text-[10px] tracking-wider">⚡ PK RUSH <span id="pk-timer">20</span>s</span>
+                <span class="text-cyan-300"><span id="pk-rival-name">Luna_VIP</span>: <span id="pk-rival-score">0</span></span>
+            </div>
+            <div class="w-full h-3 bg-cyan-950 rounded-full overflow-hidden flex border border-white/20">
+                <div id="pk-progress-fill" class="h-full bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 transition-all duration-150" style="width: 50%;"></div>
+            </div>
         </div>
     </header>
 
-    <!-- PK BATTLE VS TUG-OF-WAR BAR (Visible during active PK) -->
-    <div id="pk-hud" class="hidden relative z-20 mx-auto w-[94%] max-w-2xl mt-0.5 px-3 py-2 glass-panel rounded-2xl border-2 border-pink-500/70 shadow-2xl">
-        <div class="flex items-center justify-between text-[11px] sm:text-sm font-display font-bold mb-1 gap-1">
-            <div class="flex items-center gap-1 text-cyan-300 truncate">
-                <span class="truncate">🎤 Mina</span>
-                <span id="pk-my-score" class="bg-cyan-950/80 px-1.5 sm:px-2 py-0.5 rounded-lg border border-cyan-400/40">0</span>
+    <!-- CENTER FLOATING PK INVITE POPUP -->
+    <div id="pk-invite-modal" class="hidden fixed inset-x-4 top-28 sm:top-32 z-30 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto pk-alert-card bg-gradient-to-br from-rose-950/95 via-purple-950/95 to-slate-950/95 border-2 border-amber-400 rounded-3xl p-4 max-w-sm w-full text-center shadow-2xl">
+            <div class="inline-block bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-widest mb-1">
+                ⚔️ Incoming PK Challenge!
             </div>
-            <div class="flex items-center gap-1 bg-rose-600 text-white px-2.5 py-0.5 rounded-full text-[11px] sm:text-sm shadow animate-pulse shrink-0">
-                <span>⏱️</span>
-                <span id="pk-timer">20.0s</span>
-            </div>
-            <div class="flex items-center gap-1 text-rose-300 truncate">
-                <span id="pk-rival-score" class="bg-rose-950/80 px-1.5 sm:px-2 py-0.5 rounded-lg border border-rose-400/40">0</span>
-                <span id="pk-rival-name" class="truncate">Luna_Queen 👑</span>
-            </div>
-        </div>
-        <!-- Tug of war bar -->
-        <div class="relative w-full h-4 sm:h-5 bg-rose-600 rounded-full overflow-hidden border border-white/30 shadow-inner flex">
-            <div id="pk-bar-fill" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 transition-all duration-150 flex items-center justify-end pr-1" style="width: 50%">
-                <div class="w-1.5 h-full bg-white shadow-[0_0_10px_#fff]"></div>
-            </div>
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span class="bg-slate-950/90 text-amber-300 font-display font-extrabold text-[10px] px-2 py-0.2 rounded-full border border-amber-400/50">VS</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- PK INVITE POPUP MODAL (Thumb-friendly large tap buttons) -->
-    <div id="pk-invite-popup" class="hidden fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-sm glass-panel rounded-2xl p-4 border-2 border-amber-400 shadow-[0_0_35px_rgba(251,191,36,0.5)] animate-pk-slam">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-purple-700 flex items-center justify-center text-2xl shrink-0 border border-white/30 shadow-lg">
-                ⚔️
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Incoming PK Challenge!</span>
-                    <span id="invite-countdown" class="text-xs font-bold text-rose-300 bg-rose-950/70 px-2 py-0.5 rounded-full">8s</span>
-                </div>
-                <h3 id="invite-rival-title" class="font-display font-bold text-base text-white truncate">Rival Diva challenges you!</h3>
-                <p class="text-xs text-pink-100/85">Massive Gift Wave incoming! Win for 2x Bonus Beans!</p>
-            </div>
-        </div>
-        <div class="flex gap-2.5 mt-3.5">
-            <button onclick="game.acceptPK()" class="flex-1 min-h-[48px] bg-gradient-to-r from-emerald-400 to-teal-500 active:scale-95 text-slate-950 font-display font-extrabold py-2.5 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer">
-                🔥 ACCEPT PK RUSH!
-            </button>
-            <button onclick="game.declinePK()" class="px-4 min-h-[48px] bg-white/15 active:bg-white/25 text-white font-bold rounded-xl text-xs sm:text-sm transition cursor-pointer">
-                Later
-            </button>
-        </div>
-    </div>
-
-    <!-- PK RESULT BANNER (Win/Lose celebration) -->
-    <div id="pk-result-banner" class="hidden fixed inset-0 z-40 flex items-center justify-center pointer-events-none p-4">
-        <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border-2 border-amber-300 shadow-[0_0_50px_rgba(244,114,182,0.75)] animate-pk-slam pointer-events-auto">
-            <div id="pk-result-emoji" class="text-5xl mb-2">👑🎉</div>
-            <h2 id="pk-result-title" class="font-display font-extrabold text-2xl sm:text-3xl bg-gradient-to-r from-amber-200 via-yellow-400 to-pink-400 bg-clip-text text-transparent">
-                PK VICTORY!
+            <h2 class="font-display font-bold text-lg sm:text-xl text-white">
+                <span id="invite-rival-name" class="text-amber-300">Luna_VIP</span> invites you to PK!
             </h2>
-            <p id="pk-result-desc" class="text-sm text-pink-100 mt-1.5 font-semibold">
-                Fans went wild! You earned +1,500 Bonus Beans!
+            <p class="text-xs text-pink-200/90 mt-1">
+                Accept for a <strong>20s Massive Mixed Gift Rush</strong> &amp; huge Diamond bonus!
             </p>
-            <button onclick="document.getElementById('pk-result-banner').classList.add('hidden')" class="mt-5 w-full min-h-[50px] bg-gradient-to-r from-pink-500 to-purple-600 text-white font-display font-bold text-base py-3 rounded-xl shadow-lg active:scale-95 transition cursor-pointer">
-                Keep Streaming! ✨
+            <div class="mt-3 flex gap-2">
+                <button onclick="window.game && window.game.declinePK()" class="flex-1 py-2.5 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-bold text-slate-300 active:scale-95 transition cursor-pointer">
+                    Skip
+                </button>
+                <button onclick="window.game && window.game.acceptPK()" class="flex-[2] py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-slate-950 font-display font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    🔥 ACCEPT PK RUSH!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PK RESULT BANNER -->
+    <div id="pk-result-modal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-gradient-to-b from-purple-900/95 to-slate-950/95 border-2 border-amber-400 rounded-3xl p-5 max-w-xs w-full text-center shadow-2xl">
+            <div id="pk-result-emoji" class="text-4xl mb-1">🏆</div>
+            <h2 id="pk-result-title" class="font-display font-bold text-2xl text-amber-300">PK VICTORY!</h2>
+            <p id="pk-result-desc" class="text-xs text-pink-100 mt-1.5 leading-relaxed">You crushed the PK wave!</p>
+            <button onclick="window.game && window.game.closePKResult()" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-slate-950 font-display font-bold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                Awesome! ✨
             </button>
         </div>
     </div>
 
-    <!-- SPACER FOR CENTER STAGE INTERACTION -->
-    <div class="flex-1 relative pointer-events-none">
-        <!-- Floating Live Chat Box (Compact on mobile so swipe zone stays wide open) -->
-        <div class="absolute bottom-2 left-2.5 sm:left-4 w-52 sm:w-72 max-h-28 sm:max-h-44 flex flex-col justify-end pointer-events-none">
-            <div id="chat-box" class="overflow-y-auto space-y-1 pr-1 text-[11px] sm:text-[13px] drop-shadow">
-                <!-- Chat messages injected dynamically -->
+    <!-- PAUSE OVERLAY MODAL -->
+    <div id="pause-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+        <div class="bg-gradient-to-b from-purple-950/95 to-slate-950/95 border-2 border-pink-400/50 rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
+            <div class="text-4xl mb-2">⏸️</div>
+            <h2 class="font-display font-bold text-2xl text-white">Stream Paused</h2>
+            <p class="text-xs text-pink-200/85 mt-1">Take a quick breather! Your viewers are waiting.</p>
+            <div class="mt-5 flex flex-col gap-2.5">
+                <button onclick="window.game && window.game.togglePause()" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-slate-950 font-display font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    ▶️ Resume Live Stream
+                </button>
+                <button onclick="window.game && window.game.openProfileModal(true)" class="w-full py-2.5 rounded-xl bg-slate-800/90 border border-white/15 text-xs font-bold text-pink-200 active:scale-95 transition cursor-pointer">
+                    ✏️ Edit Streamer &amp; Agency Name
+                </button>
             </div>
         </div>
-
-        <!-- Mobile Quick PK Button (48px+ touch target) -->
-        <button id="mobile-pk-fab" onclick="game.triggerPKInvite()" class="sm:hidden absolute bottom-2 right-2.5 pointer-events-auto min-h-[48px] min-w-[74px] bg-gradient-to-r from-rose-600 to-purple-600 active:scale-95 text-white font-display font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg border border-white/35 flex items-center justify-center gap-1">
-            <span>⚔️</span> <span id="mobile-pk-label">PK</span>
-        </button>
     </div>
 
-    <!-- BOTTOM THUMB-FRIENDLY UPGRADE DOCK -->
-    <footer class="relative z-20 glass-panel border-t border-white/20 px-2.5 pt-2 sm:px-4 sm:pt-3 safe-bottom">
-        <!-- Mobile XP Bar -->
-        <div class="flex md:hidden items-center gap-2 mb-2">
-            <span class="text-[10px] font-bold text-pink-200 whitespace-nowrap">⭐ Star LVL</span>
-            <div class="flex-1 h-2 bg-slate-950/90 rounded-full overflow-hidden">
-                <div id="mobile-xp-bar" class="h-full bg-gradient-to-r from-pink-500 to-cyan-400 rounded-full transition-all duration-200" style="width: 0%"></div>
-            </div>
-            <span id="mobile-xp-text" class="text-[10px] font-bold text-pink-200">0/150</span>
-        </div>
+    <!-- EDIT STREAMER & AGENCY PROFILE MODAL -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-gradient-to-b from-purple-950/95 to-slate-950/95 border-2 border-amber-400/60 rounded-3xl p-5 max-w-xs w-full shadow-2xl">
+            <h2 class="font-display font-bold text-xl text-white text-center">✨ Idol Profile Setup</h2>
+            <p class="text-[11px] text-pink-200/80 text-center mt-0.5">Customize your stream identity &amp; agency</p>
 
-        <div class="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-            <!-- Upgrade 1: Better Microphone -->
-            <button id="upg-mic" onclick="game.buyUpgrade('mic')" class="upgrade-btn relative bg-gradient-to-br from-pink-600/85 to-rose-700/85 border border-pink-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
-                <span id="badge-mic" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
+            <div class="mt-4 flex flex-col gap-3 text-left">
+                <div>
+                    <label for="input-streamer-name" class="block text-[11px] font-bold text-pink-300 mb-1">🎤 Streamer Name</label>
+                    <input id="input-streamer-name" type="text" maxlength="16" placeholder="Mina_Star" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-pink-400/40 text-sm text-white font-semibold focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label for="input-agency-name" class="block text-[11px] font-bold text-amber-300 mb-1">🏢 Agency Name</label>
+                    <input id="input-agency-name" type="text" maxlength="20" placeholder="Starlight Agency" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-amber-400/40 text-sm text-white font-semibold focus:outline-none focus:border-amber-400">
+                </div>
+            </div>
+
+            <div class="mt-5 flex gap-2">
+                <button onclick="window.game && window.game.closeProfileModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 border border-white/15 text-xs font-bold text-slate-300 active:scale-95 transition cursor-pointer">
+                    Cancel
+                </button>
+                <button onclick="window.game && window.game.saveProfile()" class="flex-[1.5] py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-slate-950 font-display font-extrabold text-sm shadow-lg active:scale-95 transition cursor-pointer">
+                    Save Profile 💾
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM LIVE CHAT + DECORATION & BEAUTY EFFECT DOCK -->
+    <footer class="relative z-20 pointer-events-none safe-bottom px-2.5 sm:px-5 flex flex-col gap-2">
+        <!-- Compact Live Chat Feed -->
+        <div id="chat-feed" class="max-w-[260px] sm:max-w-xs flex flex-col gap-1 overflow-hidden max-h-20 sm:max-h-24 justify-end"></div>
+
+        <!-- 2x2 Decoration & Beauty Effect Upgrade Grid (Uses Cash 💵) -->
+        <div class="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 bg-slate-950/80 backdrop-blur-xl border border-white/15 p-2 rounded-2xl shadow-2xl">
+            <!-- Beauty Effect 1: Makeup & Glow -->
+            <button id="upg-beauty" onclick="window.game && window.game.buyUpgrade('beauty')" class="upgrade-btn relative bg-gradient-to-br from-pink-600/85 to-rose-700/85 border border-pink-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
+                <span id="badge-beauty" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
                 <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">🎙️</div>
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">💄</div>
                     <div class="truncate">
-                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Pro Mic</div>
-                        <div id="upg-mic-desc" class="text-[10px] sm:text-xs text-pink-100/90 truncate">Lvl 1 • +30% Val</div>
+                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Beauty Glow</div>
+                        <div id="upg-beauty-desc" class="text-[10px] sm:text-xs text-pink-100/90 truncate">Lvl 1 • +0% Charm</div>
                     </div>
                 </div>
                 <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
-                    <div class="text-[11px] text-amber-300 font-extrabold">💎<span id="upg-mic-cost">50</span></div>
+                    <div class="text-[11px] text-emerald-300 font-extrabold">💵$<span id="upg-beauty-cost">50</span></div>
                 </div>
             </button>
 
-            <!-- Upgrade 2: Room & Setup Glam -->
-            <button id="upg-room" onclick="game.buyUpgrade('room')" class="upgrade-btn relative bg-gradient-to-br from-purple-600/85 to-indigo-700/85 border border-purple-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
-                <span id="badge-room" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
+            <!-- Decoration 2: Neon Room Decor -->
+            <button id="upg-decor" onclick="window.game && window.game.buyUpgrade('decor')" class="upgrade-btn relative bg-gradient-to-br from-purple-600/85 to-indigo-700/85 border border-purple-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
+                <span id="badge-decor" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">🪞</div>
+                    <div class="truncate">
+                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Room Decor</div>
+                        <div id="upg-decor-desc" class="text-[10px] sm:text-xs text-purple-100/90 truncate">Lvl 1 • Room Stage 1</div>
+                    </div>
+                </div>
+                <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
+                    <div class="text-[11px] text-emerald-300 font-extrabold">💵$<span id="upg-decor-cost">80</span></div>
+                </div>
+            </button>
+
+            <!-- Beauty Effect 3: Idol Outfit & Crown -->
+            <button id="upg-outfit" onclick="window.game && window.game.buyUpgrade('outfit')" class="upgrade-btn relative bg-gradient-to-br from-amber-500/85 to-orange-600/85 border border-amber-200/45 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
+                <span id="badge-outfit" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">👗</div>
+                    <div class="truncate">
+                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Idol Outfit</div>
+                        <div id="upg-outfit-desc" class="text-[10px] sm:text-xs text-amber-100/90 truncate">Lvl 1 • +0% PK</div>
+                    </div>
+                </div>
+                <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
+                    <div class="text-[11px] text-emerald-300 font-extrabold">💵$<span id="upg-outfit-cost">100</span></div>
+                </div>
+            </button>
+
+            <!-- Beauty Effect 4: Sparkle Aura FX -->
+            <button id="upg-aura" onclick="window.game && window.game.buyUpgrade('aura')" class="upgrade-btn relative bg-gradient-to-br from-cyan-600/85 to-blue-700/85 border border-cyan-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
+                <span id="badge-aura" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
                 <div class="flex items-center gap-2 min-w-0">
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">✨</div>
                     <div class="truncate">
-                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Room Glam</div>
-                        <div id="upg-room-desc" class="text-[10px] sm:text-xs text-purple-100/90 truncate">Lvl 1 • Fast Gifts</div>
+                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Sparkle FX</div>
+                        <div id="upg-aura-desc" class="text-[10px] sm:text-xs text-cyan-100/90 truncate">Lvl 0 • Petal Halo</div>
                     </div>
                 </div>
                 <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
-                    <div class="text-[11px] text-amber-300 font-extrabold">💎<span id="upg-room-cost">80</span></div>
-                </div>
-            </button>
-
-            <!-- Upgrade 3: Auto-Magnet / Mod Helper -->
-            <button id="upg-magnet" onclick="game.buyUpgrade('magnet')" class="upgrade-btn relative bg-gradient-to-br from-cyan-600/85 to-blue-700/85 border border-cyan-300/35 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
-                <span id="badge-magnet" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">🧲</div>
-                    <div class="truncate">
-                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Gift Magnet</div>
-                        <div id="upg-magnet-desc" class="text-[10px] sm:text-xs text-cyan-100/90 truncate">Lvl 0 • Auto-Pull</div>
-                    </div>
-                </div>
-                <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
-                    <div class="text-[11px] text-amber-300 font-extrabold">💎<span id="upg-magnet-cost">120</span></div>
-                </div>
-            </button>
-
-            <!-- Upgrade 4: Vocal Power / Hype Multiplier -->
-            <button id="upg-hype" onclick="game.buyUpgrade('hype')" class="upgrade-btn relative bg-gradient-to-br from-amber-500/85 to-orange-600/85 border border-amber-200/45 rounded-xl p-2 sm:p-2.5 flex items-center justify-between text-left cursor-pointer">
-                <span id="badge-hype" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-white text-slate-950 font-extrabold text-[10px] flex items-center justify-center shadow">!</span>
-                <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black/35 flex items-center justify-center text-lg sm:text-xl shrink-0">🎶</div>
-                    <div class="truncate">
-                        <div class="font-display font-bold text-xs sm:text-sm text-white truncate">Vocal Hype</div>
-                        <div id="upg-hype-desc" class="text-[10px] sm:text-xs text-amber-100/90 truncate">Lvl 1 • +PK Power</div>
-                    </div>
-                </div>
-                <div class="ml-1 bg-black/45 px-2 py-1 rounded-lg text-right shrink-0">
-                    <div class="text-[11px] text-amber-300 font-extrabold">💎<span id="upg-hype-cost">100</span></div>
+                    <div class="text-[11px] text-emerald-300 font-extrabold">💵$<span id="upg-aura-cost">120</span></div>
                 </div>
             </button>
         </div>
     </footer>
 
-    <!-- START / WELCOME OVERLAY -->
-    <div id="start-overlay" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 safe-top safe-bottom">
-        <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center border-2 border-pink-400/50 shadow-[0_0_50px_rgba(236,72,153,0.45)]">
-            <div class="inline-flex items-center gap-1.5 bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full mb-3 shadow">
-                <span class="w-2 h-2 rounded-full bg-white live-dot"></span> ON AIR
+    <!-- START OVERLAY MODAL -->
+    <div id="start-overlay" class="fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-lg flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-purple-950/95 to-slate-950/95 border-2 border-pink-400/40 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-3xl shadow-lg mb-3">
+                🎤✨
             </div>
-            <h1 class="font-display font-extrabold text-3xl sm:text-4xl bg-gradient-to-r from-pink-300 via-purple-200 to-cyan-300 bg-clip-text text-transparent mb-2">
-                Bigo Star Live ✨
-            </h1>
-            <p class="text-sm sm:text-base text-pink-100/90 mb-5 leading-relaxed">
-                Help <span class="text-amber-300 font-bold">Mina</span> become the #1 Singing Idol! Swipe your finger across viewer gifts to collect Beans, upgrade her studio, and win <span class="text-rose-400 font-bold">PK Gift Rush</span> battles!
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600/90 text-[10px] font-extrabold uppercase tracking-widest">Live Idol Simulator</span>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Bigo Star Live</h1>
+            <p class="text-xs sm:text-sm text-pink-100/85 mt-2 leading-relaxed">
+                Swipe viewer gifts for <strong>Diamonds (💎)</strong>, exchange for <strong>Cash (💵)</strong>, and dodge <strong>👎 Hate</strong> so Mina stays happy and gets more gifts!
             </p>
-            <div class="grid grid-cols-3 gap-2 text-xs mb-6">
-                <div class="bg-white/10 rounded-xl p-2.5">
-                    <div class="text-xl mb-1">👆🌹</div>
-                    <div class="font-bold text-pink-200">Swipe / Tap</div>
-                    <div class="text-[10px] text-white/75">Catch Gifts</div>
-                </div>
-                <div class="bg-white/10 rounded-xl p-2.5">
-                    <div class="text-xl mb-1">👎💣</div>
-                    <div class="font-bold text-rose-300">Dodge Trolls</div>
-                    <div class="text-[10px] text-white/75">Keep Combo</div>
-                </div>
-                <div class="bg-white/10 rounded-xl p-2.5">
-                    <div class="text-xl mb-1">⚔️🔥</div>
-                    <div class="font-bold text-amber-300">PK Rush</div>
-                    <div class="text-[10px] text-white/75">Massive Waves</div>
-                </div>
+            <div class="mt-4 flex flex-col gap-2 text-left">
+                <input id="start-streamer-input" type="text" maxlength="16" value="Mina_Star" placeholder="Enter Streamer Name" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-pink-400/40 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-amber-400">
+                <input id="start-agency-input" type="text" maxlength="20" value="Starlight Agency" placeholder="Enter Agency Name" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-amber-400/40 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-amber-400">
             </div>
-            <button onclick="game.start()" class="w-full min-h-[54px] bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 active:scale-95 text-white font-display font-extrabold text-lg py-3.5 rounded-2xl shadow-xl transition cursor-pointer">
-                🎤 GO LIVE NOW!
+            <button onclick="window.game && window.game.start()" class="mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 font-display font-bold text-base text-slate-950 shadow-xl active:scale-95 transition cursor-pointer">
+                🔴 GO LIVE NOW!
             </button>
         </div>
     </div>
 
     <script>
         /**
-         * HAPTIC FEEDBACK HELPER (Mobile vibration where supported)
+         * Cross-browser rounded rectangle helper for Canvas 2D
          */
-        function triggerHaptic(pattern = 12) {
+        function drawRoundRect(ctx, x, y, width, height, radius) {
+            const r = Math.min(radius, width / 2, height / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + width, y, x + width, y + height, r);
+            ctx.arcTo(x + width, y + height, x, y + height, r);
+            ctx.arcTo(x, y + height, x, y, r);
+            ctx.arcTo(x, y, x + width, y, r);
+            ctx.closePath();
+        }
+
+        function triggerHaptic(pattern) {
             try {
-                if (typeof navigator !== 'undefined' && navigator.vibrate) {
-                    navigator.vibrate(pattern);
-                }
-            } catch (_) {
-                // Ignore on unsupported devices/browsers
-            }
+                if (navigator.vibrate) navigator.vibrate(pattern);
+            } catch (e) {}
         }
 
         /**
-         * WEB AUDIO API SYNTHESIZER
-         * Mobile-safe audio context unlock on first user tap/touch.
+         * WEB AUDIO SYNTHESIZER (Singing Melody, Gift Chimes, Cash Out, Upgrades & PK Fanfare)
          */
-        class SoundSystem {
+        class StreamAudio {
             constructor() {
                 this.ctx = null;
                 this.muted = false;
-                this.melodyTimer = null;
                 this.noteIndex = 0;
-                this.melody = [523.25, 587.33, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 659.25, 587.33];
+                this.singTimer = 0;
+                this.melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
             }
 
             init() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) {
-                        this.ctx = new AudioCtx();
-                    }
+                    if (AudioCtx) this.ctx = new AudioCtx();
                 }
                 if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume().catch(() => {});
+                    this.ctx.resume();
                 }
-                this.startSingingLoop();
             }
 
-            toggleMute() {
-                this.muted = !this.muted;
-                document.getElementById('sound-toggle-btn').textContent = this.muted ? '🔇' : '🔊';
-                triggerHaptic(15);
-                if (!this.muted) {
-                    this.init();
+            playTone(freq, type = 'sine', duration = 0.25, gainVal = 0.08, delay = 0) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime + delay;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration + 0.02);
+                } catch (e) {}
+            }
+
+            updateSinging(dt, isActive) {
+                if (!isActive || this.muted || !this.ctx) return;
+                this.singTimer += dt;
+                if (this.singTimer >= 0.42) {
+                    this.singTimer = 0;
+                    const freq = this.melody[this.noteIndex % this.melody.length];
+                    this.noteIndex++;
+                    this.playTone(freq, 'triangle', 0.36, 0.03);
                 }
             }
 
             playPop(combo = 1, isGolden = false) {
-                if (this.muted || !this.ctx) return;
-                if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-
-                const baseFreq = isGolden ? 880 : 440 + Math.min(combo * 35, 600);
-                osc.type = isGolden ? 'triangle' : 'sine';
-                osc.frequency.setValueAtTime(baseFreq, now);
-                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, now + 0.11);
-
-                gain.gain.setValueAtTime(0.16, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.14);
+                const pitchBoost = Math.min(1.8, 1 + (combo - 1) * 0.08);
+                this.playTone(580 * pitchBoost, 'sine', 0.14, 0.11);
+                if (isGolden) {
+                    this.playTone(880 * pitchBoost, 'triangle', 0.28, 0.12, 0.06);
+                    this.playTone(1174.66 * pitchBoost, 'sine', 0.35, 0.1, 0.12);
+                }
             }
 
-            playBadHit() {
-                if (this.muted || !this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(180, now);
-                osc.frequency.linearRampToValueAtTime(95, now + 0.25);
+            playCashOut() {
+                this.playTone(587.33, 'triangle', 0.14, 0.12, 0);
+                this.playTone(880.00, 'triangle', 0.24, 0.14, 0.07);
+            }
 
-                gain.gain.setValueAtTime(0.18, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.27);
+            playBomb() {
+                this.playTone(155, 'sawtooth', 0.3, 0.12);
+                this.playTone(110, 'sawtooth', 0.35, 0.12, 0.08);
             }
 
             playUpgrade() {
-                if (this.muted || !this.ctx) return;
-                const notes = [523.25, 659.25, 783.99, 1046.50];
-                notes.forEach((freq, idx) => {
-                    const now = this.ctx.currentTime + idx * 0.06;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.14, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.19);
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    this.playTone(f, 'triangle', 0.22, 0.11, i * 0.07);
                 });
             }
 
             playPKAlert() {
-                if (this.muted || !this.ctx) return;
-                const freqs = [440, 554.37, 659.25, 880];
-                freqs.forEach((f, i) => {
-                    const now = this.ctx.currentTime + i * 0.08;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'square';
-                    osc.frequency.setValueAtTime(f, now);
-                    gain.gain.setValueAtTime(0.09, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.2);
+                [440, 554.37, 659.25, 880].forEach((f, i) => {
+                    this.playTone(f, 'sawtooth', 0.2, 0.07, i * 0.08);
                 });
-            }
-
-            playWinFanfare() {
-                if (this.muted || !this.ctx) return;
-                const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-                chord.forEach((f, i) => {
-                    const now = this.ctx.currentTime + i * 0.09;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(f, now);
-                    gain.gain.setValueAtTime(0.18, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.46);
-                });
-            }
-
-            startSingingLoop() {
-                if (this.melodyTimer) clearInterval(this.melodyTimer);
-                this.melodyTimer = setInterval(() => {
-                    if (this.muted || !this.ctx || !game.isRunning) return;
-                    if (this.ctx.state === 'suspended') return;
-                    const now = this.ctx.currentTime;
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-
-                    osc.type = 'sine';
-                    const freq = this.melody[this.noteIndex % this.melody.length];
-                    this.noteIndex++;
-
-                    osc.frequency.setValueAtTime(freq, now);
-                    osc.frequency.linearRampToValueAtTime(freq * 1.015, now + 0.18);
-                    osc.frequency.linearRampToValueAtTime(freq, now + 0.36);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(0.032, now + 0.06);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.44);
-                }, 480);
             }
         }
 
-        const audio = new SoundSystem();
+        const audio = new StreamAudio();
 
         /**
-         * GIFT DEFINITIONS
+         * GIFT CATALOG (Slower Diamond Drops) & CHAT DATA
          */
         const GIFT_TYPES = [
-            { id: 'heart', emoji: '💖', name: 'Love Heart', value: 10, weight: 42, radius: 28, color: '#ff4d94' },
-            { id: 'rose', emoji: '🌹', name: 'Red Rose', value: 20, weight: 30, radius: 30, color: '#fb7185' },
-            { id: 'icecream', emoji: '🍦', name: 'Sweet Cone', value: 35, weight: 18, radius: 31, color: '#f472b6' },
-            { id: 'crown', emoji: '👑', name: 'Idol Crown', value: 75, weight: 10, radius: 33, color: '#fbbf24' },
-            { id: 'car', emoji: '🏎️', name: 'Neon Supercar', value: 150, weight: 5, radius: 36, color: '#38bdf8', golden: true },
-            { id: 'rocket', emoji: '🚀', name: 'Star Rocket', value: 300, weight: 3, radius: 38, color: '#a855f7', golden: true },
-            { id: 'castle', emoji: '🏰', name: 'Dream Castle', value: 600, weight: 1.5, radius: 42, color: '#f59e0b', golden: true }
+            { id: 'heart', name: 'Neon Heart', emoji: '💖', value: 2, color: '#fb7185', weight: 36, minDecor: 1 },
+            { id: 'rose', name: 'Crystal Rose', emoji: '🌹', value: 5, color: '#f43f5e', weight: 28, minDecor: 1 },
+            { id: 'icecream', name: 'Sweet Cone', emoji: '🍦', value: 10, color: '#f472b6', weight: 18, minDecor: 1 },
+            { id: 'crown', name: 'Idol Crown', emoji: '👑', value: 22, color: '#fbbf24', weight: 10, minDecor: 2, golden: true },
+            { id: 'sportscar', name: 'Cyber Car', emoji: '🏎️', value: 45, color: '#38bdf8', weight: 5, minDecor: 3, golden: true },
+            { id: 'rocket', name: 'Star Rocket', emoji: '🚀', value: 85, color: '#a855f7', weight: 2, minDecor: 4, golden: true },
+            { id: 'castle', name: 'Dream Castle', emoji: '🏰', value: 150, color: '#fde047', weight: 1, minDecor: 5, golden: true }
         ];
 
-        const TROLL_TYPES = [
-            { emoji: '👎', name: 'Dislike Spam' },
-            { emoji: '💣', name: 'Hater Bomb' }
+        const RIVAL_STREAMERS = ['Luna_VIP', 'Kiki_Diva', 'Sora_Queen', 'Yuna_Live', 'Aria_Angel'];
+        const VIEWER_NAMES = ['Alex99', 'BigoKing', 'MinaFan1', 'TokyoVibe', 'DiamondBro', 'StarGazer', 'NekoChan'];
+        const HATER_NAMES = ['Troll_01', 'HaterX', 'SaltKing', 'Grumpy99', 'Spammer_', 'CriticBot'];
+        const CHAT_LINES = [
+            'Omg your voice is angelic!! 🎤💖',
+            'Sending roses from VIP seat 🌹',
+            'Look how cute the room decor is! ✨',
+            'Glow up is insane today!! 😍',
+            'Let’s go PK Queen!! 🔥🔥',
+            'Keep singing!! Best live on Bigo!'
         ];
-
-        const CHAT_MESSAGES = [
-            { user: 'Kenji_99', text: 'Your voice is so soothing!! 🎤💖', color: 'text-cyan-300' },
-            { user: 'SakuraBloom', text: 'OMG Mina singing my fav song!!', color: 'text-pink-300' },
-            { user: 'VIP_Dragon', text: 'Sending roses for the queen! 🌹', color: 'text-amber-300' },
-            { user: 'MochiCat', text: 'Let’s get her to Top 1 tonight!!', color: 'text-purple-300' },
-            { user: 'AlexGamer', text: 'That studio lighting looks 🔥🔥', color: 'text-emerald-300' },
-            { user: 'StarFan_01', text: 'PK time soon?! We are ready!!', color: 'text-rose-300' },
-            { user: 'NekoChan', text: 'Kawaii mic!! Keep going Mina ✨', color: 'text-indigo-300' },
-            { user: 'BigSpender', text: 'Drop the rockets boys!! 🚀🚀', color: 'text-yellow-300' }
-        ];
-
-        const RIVAL_STREAMERS = [
-            'Luna_Queen 👑',
-            'DJ_Kira ⚡',
-            'Sora_Idol 🌸',
-            'Vivi_Glam 💎',
-            'Roxy_Beats 🎧'
+        const NEGATIVE_CHAT_LINES = [
+            'Room looks kinda plain tbh 👎',
+            'Boring stream... yawn 😒',
+            'Where are the beauty effects?? 🙄',
+            'Skip!! Not enough glam 👎',
+            'Needs better room decor ASAP!'
         ];
 
         /**
-         * MAIN GAME CONTROLLER
+         * MAIN GAME ENGINE
          */
         class BigoStarGame {
             constructor() {
-                this.canvas = document.getElementById('game-canvas');
+                this.canvas = document.getElementById('gameCanvas');
                 this.ctx = this.canvas.getContext('2d');
-                this.dpr = 1;
                 this.width = window.innerWidth;
                 this.height = window.innerHeight;
+                this.dpr = 1;
 
-                this.isRunning = false;
-                this.lastTime = 0;
+                // Core Stream Economy & Progression
+                this.isLive = false;
+                this.isPaused = false;
+                this.wasPausedBeforeProfile = false;
+                this.streamerName = 'Mina_Star';
+                this.agencyName = 'Starlight Agency';
+                this.sadTimer = 0;
 
-                // Player Economy & Progression
-                this.beans = 0;
-                this.xp = 0;
-                this.level = 1;
-                this.xpToNext = 150;
+                this.diamonds = 0;
+                this.money = 0;
+                this.exchangeRate = 2; // 1 Diamond = $2 Cash
                 this.viewers = 1240;
+                this.starLevel = 1;
+                this.xp = 0;
+                this.xpToNext = 100;
 
-                // Combo System
+                // Combo & Swipe State
                 this.combo = 1.0;
                 this.comboTimer = 0;
-                this.maxComboTime = 2.6;
+                this.pointer = { x: this.width * 0.5, y: this.height * 0.5, active: false };
+                this.swipeTrail = [];
 
-                // Upgrades State
+                // Decoration & Beauty Effect Upgrades (Purchased with Cash 💵)
                 this.upgrades = {
-                    mic: { level: 1, cost: 50, costScale: 1.55 },
-                    room: { level: 1, cost: 80, costScale: 1.6 },
-                    magnet: { level: 0, cost: 120, costScale: 1.75 },
-                    hype: { level: 1, cost: 100, costScale: 1.6 }
+                    beauty: { level: 1, cost: 50, mult: 1.55 },
+                    decor: { level: 1, cost: 80, mult: 1.6 },
+                    outfit: { level: 1, cost: 100, mult: 1.65 },
+                    aura: { level: 0, cost: 120, mult: 1.75 }
                 };
 
-                // Entities & Visual FX
+                // Entities & Visuals
                 this.gifts = [];
                 this.particles = [];
                 this.floatingTexts = [];
                 this.musicNotes = [];
-                this.swipeTrail = [];
-
-                // Timers
+                this.time = 0;
                 this.spawnTimer = 0;
-                this.noteTimer = 0;
                 this.chatTimer = 0;
-                this.pkCooldown = 14;
-                this.pkInviteTimer = 0;
-                this.pkInviteActive = false;
+                this.noteTimer = 0;
 
-                // PK Battle State
+                // PK Battle System
+                this.pkCooldown = 22;
+                this.pkInviteActive = false;
                 this.pkActive = false;
-                this.pkTimeLeft = 20;
+                this.pkTimer = 20;
                 this.pkMyScore = 0;
                 this.pkRivalScore = 0;
-                this.pkRivalName = RIVAL_STREAMERS[0];
-                this.pkRivalRate = 45;
-
-                // Pointer / Touch tracking for swiping & magnet
-                this.pointer = { x: this.width / 2, y: this.height / 2, isDown: false };
-
-                // Animation phase trackers
-                this.time = 0;
-                this.girlExcitedTimer = 0;
+                this.pkRivalName = 'Luna_VIP';
 
                 this.resize();
                 window.addEventListener('resize', () => this.resize());
-                window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 120));
                 this.bindInputs();
                 this.updateUI();
             }
 
             resize() {
+                this.dpr = Math.min(window.devicePixelRatio || 1, 2);
                 this.width = window.innerWidth;
                 this.height = window.innerHeight;
-                this.dpr = Math.min(window.devicePixelRatio || 1, 2);
                 this.canvas.width = Math.floor(this.width * this.dpr);
                 this.canvas.height = Math.floor(this.height * this.dpr);
                 this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
             }
 
             bindInputs() {
-                // Generous finger hitbox forgiveness (+24px for touch, +18px for mouse)
-                const handleSwipe = (x, y, isTouch = false) => {
-                    this.pointer.x = x;
-                    this.pointer.y = y;
-                    if (this.isRunning) {
-                        this.swipeTrail.push({ x, y, life: 0.24 });
-                        this.checkGiftCollisions(x, y, isTouch ? 28 : 20);
+                const getPos = (e) => {
+                    if (e.touches && e.touches.length > 0) {
+                        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    }
+                    return { x: e.clientX, y: e.clientY };
+                };
+
+                const onDown = (e) => {
+                    if (!this.isLive || this.isPaused) return;
+                    audio.init();
+                    const pos = getPos(e);
+                    this.pointer = { x: pos.x, y: pos.y, active: true };
+                    this.swipeTrail.push({ x: pos.x, y: pos.y, life: 0.25 });
+                    this.checkSwipeCatch(pos.x, pos.y);
+                };
+
+                const onMove = (e) => {
+                    if (!this.isLive || this.isPaused) return;
+                    const pos = getPos(e);
+                    this.pointer.x = pos.x;
+                    this.pointer.y = pos.y;
+                    if (this.pointer.active || e.touches) {
+                        this.swipeTrail.push({ x: pos.x, y: pos.y, life: 0.25 });
+                        this.checkSwipeCatch(pos.x, pos.y);
                     }
                 };
 
-                // Mouse events
-                this.canvas.addEventListener('mousedown', (e) => {
-                    audio.init();
-                    this.pointer.isDown = true;
-                    handleSwipe(e.clientX, e.clientY, false);
-                });
-                window.addEventListener('mouseup', () => {
-                    this.pointer.isDown = false;
-                });
-                this.canvas.addEventListener('mousemove', (e) => {
-                    handleSwipe(e.clientX, e.clientY, false);
-                });
+                const onUp = () => {
+                    this.pointer.active = false;
+                };
 
-                // Touch events with passive: false to completely block mobile pull-to-refresh & scroll
+                this.canvas.addEventListener('mousedown', onDown);
+                window.addEventListener('mousemove', onMove);
+                window.addEventListener('mouseup', onUp);
+
                 this.canvas.addEventListener('touchstart', (e) => {
-                    if (e.cancelable) e.preventDefault();
-                    audio.init();
-                    this.pointer.isDown = true;
-                    for (let i = 0; i < e.touches.length; i++) {
-                        handleSwipe(e.touches[i].clientX, e.touches[i].clientY, true);
-                    }
+                    e.preventDefault();
+                    onDown(e);
                 }, { passive: false });
-
                 this.canvas.addEventListener('touchmove', (e) => {
-                    if (e.cancelable) e.preventDefault();
-                    for (let i = 0; i < e.touches.length; i++) {
-                        handleSwipe(e.touches[i].clientX, e.touches[i].clientY, true);
-                    }
+                    e.preventDefault();
+                    onMove(e);
                 }, { passive: false });
-
-                this.canvas.addEventListener('touchend', (e) => {
-                    if (e.touches.length === 0) {
-                        this.pointer.isDown = false;
-                    }
-                }, { passive: true });
+                window.addEventListener('touchend', onUp);
             }
 
             start() {
-                document.getElementById('start-overlay').classList.add('hidden');
                 audio.init();
-                triggerHaptic(20);
-                this.isRunning = true;
-                this.lastTime = performance.now();
-                this.addChatMessage('System', 'Welcome to Mina_Star’s Live Stream! Swipe gifts to level up! 🎉', 'text-amber-300');
-                requestAnimationFrame((t) => this.loop(t));
+                const sInput = document.getElementById('start-streamer-input').value.trim();
+                const aInput = document.getElementById('start-agency-input').value.trim();
+                if (sInput) this.streamerName = sInput;
+                if (aInput) this.agencyName = aInput;
+
+                document.getElementById('start-overlay').classList.add('hidden');
+                this.isLive = true;
+                this.isPaused = false;
+                this.updateUI();
+                this.addChatMessage('System', `🔴 ${this.streamerName} (${this.agencyName}) is LIVE! Dodge 👎 or she gets sad and receives fewer gifts!`, 'text-amber-300 font-bold');
+                for (let i = 0; i < 4; i++) {
+                    setTimeout(() => this.spawnGift(true), i * 320);
+                }
+            }
+
+            togglePause() {
+                if (!this.isLive) return;
+                this.isPaused = !this.isPaused;
+                document.getElementById('pause-modal').classList.toggle('hidden', !this.isPaused);
+                document.getElementById('pause-btn').textContent = this.isPaused ? '▶️' : '⏸️';
+            }
+
+            openProfileModal(fromPause = false) {
+                if (!this.isLive) return;
+                this.wasPausedBeforeProfile = this.isPaused;
+                if (!this.isPaused) {
+                    this.isPaused = true;
+                }
+                document.getElementById('pause-modal').classList.add('hidden');
+                document.getElementById('input-streamer-name').value = this.streamerName;
+                document.getElementById('input-agency-name').value = this.agencyName;
+                document.getElementById('profile-modal').classList.remove('hidden');
+            }
+
+            closeProfileModal() {
+                document.getElementById('profile-modal').classList.add('hidden');
+                if (this.wasPausedBeforeProfile) {
+                    document.getElementById('pause-modal').classList.remove('hidden');
+                } else {
+                    this.isPaused = false;
+                    document.getElementById('pause-btn').textContent = '⏸️';
+                }
+            }
+
+            saveProfile() {
+                const newName = document.getElementById('input-streamer-name').value.trim();
+                const newAgency = document.getElementById('input-agency-name').value.trim();
+                if (newName) this.streamerName = newName;
+                if (newAgency) this.agencyName = newAgency;
+
+                this.updateUI();
+                this.addChatMessage('System', `✨ Updated profile: ${this.streamerName} • 🏢 ${this.agencyName}`, 'text-amber-300 font-bold');
+                this.closeProfileModal();
+            }
+
+            toggleMute() {
+                audio.init();
+                audio.muted = !audio.muted;
+                document.getElementById('mute-btn').textContent = audio.muted ? '🔇' : '🔊';
             }
 
             /**
-             * UPGRADE PURCHASE LOGIC
+             * EXCHANGE DIAMONDS (💎) INTO CASH (💵)
              */
-            buyUpgrade(type) {
-                const upg = this.upgrades[type];
-                if (!upg || this.beans < upg.cost) return;
+            exchangeDiamondsToMoney() {
+                if (this.diamonds <= 0) return;
+                audio.init();
+                const diamondsConverted = Math.floor(this.diamonds);
+                const cashEarned = diamondsConverted * this.exchangeRate;
+                this.diamonds = 0;
+                this.money += cashEarned;
 
-                this.beans -= upg.cost;
+                audio.playCashOut();
+                triggerHaptic([12, 18, 22]);
+                this.spawnParticles(this.width * 0.65, 65, '#34d399', 18);
+                this.addFloatingText(this.width * 0.65, 85, `+$${cashEarned.toLocaleString()} 💵`, '#6ee7b7', 20);
+                this.addChatMessage('Agency', `Cashed out ${diamondsConverted} 💎 for $${cashEarned.toLocaleString()} 💵!`, 'text-emerald-300 font-bold');
+                this.updateUI();
+            }
+
+            /**
+             * CALCULATES NEGATIVE FEEDBACK CHANCE
+             * High early on (~45%), drops as you buy Beauty/Decor/Outfit/Aura items,
+             * and stays a chaotic mix during PK battles!
+             */
+            getNegativeRate() {
+                const totalItemsPurchased =
+                    (this.upgrades.beauty.level - 1) +
+                    (this.upgrades.decor.level - 1) +
+                    (this.upgrades.outfit.level - 1) +
+                    this.upgrades.aura.level;
+
+                if (this.pkActive) {
+                    // During PK: always a mixed wave of gifts and hater bombs (16% to 32%)
+                    return Math.max(0.16, 0.32 - totalItemsPurchased * 0.012);
+                }
+
+                // Normal stream: starts high at 45% negative, drops down to 3% with more items
+                return Math.max(0.03, 0.45 - totalItemsPurchased * 0.045);
+            }
+
+            /**
+             * DECORATION & BEAUTY EFFECT UPGRADES (Uses Cash 💵)
+             */
+            buyUpgrade(key) {
+                const upg = this.upgrades[key];
+                if (!upg || this.money < upg.cost) return;
+
+                audio.init();
+                this.money -= upg.cost;
                 upg.level++;
-                upg.cost = Math.round(upg.cost * upg.costScale);
+                upg.cost = Math.round(upg.cost * upg.mult);
+
+                if (key === 'decor') {
+                    this.viewers += 350 * upg.level;
+                }
 
                 audio.playUpgrade();
-                triggerHaptic([15, 30, 20]);
-                this.girlExcitedTimer = 1.5;
+                triggerHaptic([18, 25, 35]);
 
-                // Bonus viewers on room/mic upgrade
-                if (type === 'room') {
-                    this.viewers += Math.floor(450 * upg.level);
-                    this.addChatMessage('Mod_Bot', `Studio upgraded to Stage ${upg.level}! New fans joining! ✨`, 'text-purple-300');
-                } else if (type === 'mic') {
-                    this.addChatMessage('Mod_Bot', `Mina equipped Studio Mic Lv.${upg.level}! Gift values boosted! 🎙️`, 'text-pink-300');
-                } else if (type === 'magnet') {
-                    this.addChatMessage('Mod_Bot', `Auto-Magnet Lv.${upg.level} active! Pulling gifts closer! 🧲`, 'text-cyan-300');
-                } else if (type === 'hype') {
-                    this.addChatMessage('Mod_Bot', `Vocal Hype Lv.${upg.level}! PK & Combo power surged! 🎶`, 'text-amber-300');
-                }
+                const names = {
+                    beauty: '💄 Beauty Glow Upgraded!',
+                    decor: '🪞 Room Decor Upgraded!',
+                    outfit: '👗 Idol Outfit Unlocked!',
+                    aura: '✨ Sparkle FX Enhanced!'
+                };
 
-                // Celebration burst around Mina
-                const cx = this.width * 0.5;
-                const cy = this.height * 0.5;
-                this.spawnParticles(cx, cy, '#fbbf24', 22);
-                this.addFloatingText(cx, cy - 60, 'UPGRADED! ⭐', '#fde047', 22);
-
+                const negPct = Math.round(this.getNegativeRate() * 100);
+                this.spawnParticles(this.width * 0.5, this.height * 0.55, '#fde047', 26);
+                this.addFloatingText(this.width * 0.5, this.height * 0.48, names[key], '#fde047', 20);
+                this.addChatMessage('System', `${names[key]} (Hate rate dropped to ${negPct}%!)`, 'text-emerald-300 font-bold');
                 this.updateUI();
             }
 
             /**
-             * PK BATTLE SYSTEM
+             * GIFT SPAWNING & COLLECTION
              */
-            triggerPKInvite() {
-                if (this.pkActive || this.pkInviteActive || this.pkCooldown > 0) return;
+            spawnGift(forcePositive = false) {
+                const negativeChance = forcePositive ? 0 : this.getNegativeRate();
+                const isBomb = Math.random() < negativeChance;
 
-                this.pkInviteActive = true;
-                this.pkInviteTimer = 8.0;
-                this.pkRivalName = RIVAL_STREAMERS[Math.floor(Math.random() * RIVAL_STREAMERS.length)];
+                const margin = 46;
+                const x = margin + Math.random() * (this.width - margin * 2);
+                const y = -36;
 
-                document.getElementById('invite-rival-title').textContent = `${this.pkRivalName} challenges you!`;
-                document.getElementById('pk-invite-popup').classList.remove('hidden');
-                audio.playPKAlert();
-                triggerHaptic([30, 50, 30]);
-            }
-
-            acceptPK() {
-                this.pkInviteActive = false;
-                document.getElementById('pk-invite-popup').classList.add('hidden');
-
-                this.pkActive = true;
-                this.pkTimeLeft = 20.0;
-                this.pkMyScore = 0;
-                this.pkRivalScore = 100;
-
-                const baseRivalPower = 55 + (this.level * 38) + (this.upgrades.mic.level * 22);
-                this.pkRivalRate = baseRivalPower;
-
-                document.getElementById('pk-rival-name').textContent = this.pkRivalName;
-                document.getElementById('pk-hud').classList.remove('hidden');
-
-                this.addChatMessage('PK_ARENA', `⚔️ PK BATTLE STARTED vs ${this.pkRivalName}! SWIPE THE GIFT RUSH!`, 'text-rose-400 font-extrabold');
-                this.addFloatingText(this.width / 2, this.height * 0.35, '⚔️ PK GIFT RUSH! ⚔️', '#ff4d94', 26);
-                audio.playPKAlert();
-                triggerHaptic([25, 40, 50]);
-            }
-
-            declinePK() {
-                this.pkInviteActive = false;
-                this.pkCooldown = 16;
-                document.getElementById('pk-invite-popup').classList.add('hidden');
-                this.addChatMessage('System', 'Declined PK invite. Next challenge in 16s!', 'text-slate-300');
-            }
-
-            endPK() {
-                this.pkActive = false;
-                this.pkCooldown = 18;
-                document.getElementById('pk-hud').classList.add('hidden');
-
-                const won = this.pkMyScore >= this.pkRivalScore;
-                const bonus = won
-                    ? Math.max(300, Math.round(this.pkMyScore * 0.5))
-                    : Math.max(80, Math.round(this.pkMyScore * 0.15));
-
-                this.beans += bonus;
-                this.gainXP(won ? 180 : 60);
-
-                const banner = document.getElementById('pk-result-banner');
-                const emojiEl = document.getElementById('pk-result-emoji');
-                const titleEl = document.getElementById('pk-result-title');
-                const descEl = document.getElementById('pk-result-desc');
-
-                if (won) {
-                    emojiEl.textContent = '👑🎉';
-                    titleEl.textContent = 'PK VICTORY!';
-                    descEl.textContent = `You crushed ${this.pkRivalName}! Earned +${bonus.toLocaleString()} Bonus Beans!`;
-                    audio.playWinFanfare();
-                    triggerHaptic([30, 50, 30, 60]);
-                    this.spawnParticles(this.width * 0.5, this.height * 0.45, '#fbbf24', 45);
-                    this.addChatMessage('PK_ARENA', `🏆 MINA WON THE PK vs ${this.pkRivalName}! +${bonus} Beans!`, 'text-amber-300 font-extrabold');
-                } else {
-                    emojiEl.textContent = '💪✨';
-                    titleEl.textContent = 'CLOSE BATTLE!';
-                    descEl.textContent = `${this.pkRivalName} edged ahead! Consolation +${bonus.toLocaleString()} Beans!`;
-                    audio.playPop(2, false);
-                    this.addChatMessage('PK_ARENA', `Good effort! Upgrade your Mic & Hype for the next PK!`, 'text-pink-300');
-                }
-
-                banner.classList.remove('hidden');
-                this.updateUI();
-            }
-
-            /**
-             * GIFT SPAWNING, COLLISIONS & PROGRESSION
-             */
-            spawnGift() {
-                const roomLvl = this.upgrades.room.level;
-                const isTroll = !this.pkActive && Math.random() < 0.12 && this.level >= 2;
-
-                if (isTroll) {
-                    const troll = TROLL_TYPES[Math.floor(Math.random() * TROLL_TYPES.length)];
+                if (isBomb) {
                     this.gifts.push({
-                        isTroll: true,
-                        emoji: troll.emoji,
-                        name: troll.name,
-                        x: 45 + Math.random() * (this.width - 90),
-                        y: -35,
-                        vx: (Math.random() - 0.5) * 75,
-                        vy: 135 + Math.random() * 85 + (this.level * 6),
-                        radius: 28,
+                        x, y,
+                        vx: (Math.random() - 0.5) * 45,
+                        vy: (this.pkActive ? 175 : 120) + Math.random() * 45,
+                        radius: 30,
+                        emoji: '👎',
+                        name: 'Hate',
+                        value: 0,
                         color: '#ef4444',
-                        wobble: Math.random() * Math.PI * 2,
-                        scale: 1
+                        isBomb: true,
+                        wobble: Math.random() * Math.PI * 2
                     });
                     return;
                 }
 
-                // Weighted random gift selection (Room Glam increases rare gift odds)
-                const luckyBoost = 1 + (roomLvl - 1) * 0.14;
-                const weighted = GIFT_TYPES.map((g, idx) => ({
-                    gift: g,
-                    w: idx >= 3 ? g.weight * luckyBoost : g.weight
-                }));
-                const totalWeight = weighted.reduce((sum, item) => sum + item.w, 0);
+                const decorLvl = this.upgrades.decor.level;
+                const available = GIFT_TYPES.filter(g => decorLvl >= g.minDecor);
+                const totalWeight = available.reduce((acc, g) => acc + g.weight, 0);
                 let roll = Math.random() * totalWeight;
-                let selected = GIFT_TYPES[0];
-                for (const item of weighted) {
-                    roll -= item.w;
-                    if (roll <= 0) {
-                        selected = item.gift;
+                let chosen = available[0];
+                for (const item of available) {
+                    if (roll < item.weight) {
+                        chosen = item;
                         break;
                     }
+                    roll -= item.weight;
                 }
 
-                const speedMult = this.pkActive ? 1.28 : 1.0;
+                const speedMult = this.pkActive ? 1.45 : 1.0;
                 this.gifts.push({
-                    isTroll: false,
-                    ...selected,
-                    x: 45 + Math.random() * (this.width - 90),
-                    y: -40,
-                    vx: (Math.random() - 0.5) * 90,
-                    vy: (120 + Math.random() * 85 + Math.min(this.level * 5, 90)) * speedMult,
-                    wobble: Math.random() * Math.PI * 2,
-                    scale: 1
+                    x, y,
+                    vx: (Math.random() - 0.5) * 35,
+                    vy: (100 + Math.random() * 45) * speedMult,
+                    radius: chosen.golden ? 36 : 31,
+                    emoji: chosen.emoji,
+                    name: chosen.name,
+                    value: chosen.value,
+                    color: chosen.color,
+                    golden: !!chosen.golden,
+                    isBomb: false,
+                    wobble: Math.random() * Math.PI * 2
                 });
             }
 
-            checkGiftCollisions(px, py, extraRadius = 24) {
+            checkSwipeCatch(px, py) {
+                const extraHitRadius = 26;
                 for (let i = this.gifts.length - 1; i >= 0; i--) {
                     const g = this.gifts[i];
                     const dx = g.x - px;
                     const dy = g.y - py;
-                    const hitDist = g.radius + extraRadius;
-
-                    if (dx * dx + dy * dy <= hitDist * hitDist) {
+                    if (Math.hypot(dx, dy) <= g.radius + extraHitRadius) {
                         this.collectGift(i);
                     }
                 }
@@ -919,52 +791,53 @@
                 const g = this.gifts[index];
                 this.gifts.splice(index, 1);
 
-                if (g.isTroll) {
+                if (g.isBomb) {
                     this.combo = 1.0;
                     this.comboTimer = 0;
-                    audio.playBadHit();
+                    this.sadTimer = 6.5;
+                    this.viewers = Math.max(120, this.viewers - 35);
+                    if (this.pkActive) {
+                        this.pkMyScore = Math.max(0, this.pkMyScore - 35);
+                    }
+                    audio.playBomb();
                     triggerHaptic([40, 30, 40]);
-                    this.spawnParticles(g.x, g.y, '#ef4444', 14);
-                    this.addFloatingText(g.x, g.y, 'COMBO RESET! 💔', '#fca5a5', 16);
-                    document.body.classList.add('animate-shake');
-                    setTimeout(() => document.body.classList.remove('animate-shake'), 360);
+                    this.spawnParticles(g.x, g.y, '#ef4444', 18);
+                    this.addFloatingText(g.x, g.y, '😢 Sad Mood! Fewer Gifts!', '#f87171', 16);
+                    const troll = HATER_NAMES[Math.floor(Math.random() * HATER_NAMES.length)];
+                    const negLine = NEGATIVE_CHAT_LINES[Math.floor(Math.random() * NEGATIVE_CHAT_LINES.length)];
+                    this.addChatMessage(troll, negLine, 'text-rose-400 font-semibold');
                     this.updateUI();
                     return;
                 }
 
-                // Combo increment
-                this.combo = Math.min(5.0, +(this.combo + 0.15).toFixed(2));
-                this.comboTimer = this.maxComboTime;
+                // Slower combo increment (caps at 2.5x)
+                this.combo = Math.min(2.5, +(this.combo + 0.05).toFixed(2));
+                this.comboTimer = 2.6;
 
-                // Value calculation with Mic & Vocal Hype upgrades
-                const micMult = 1 + (this.upgrades.mic.level - 1) * 0.30;
-                const hypeMult = 1 + (this.upgrades.hype.level - 1) * 0.20;
-                const pkMult = this.pkActive ? 1.5 : 1.0;
-                const earned = Math.max(1, Math.round(g.value * micMult * hypeMult * this.combo * pkMult));
+                // Beauty Glow & Star Level gently scale Diamond drops (Sad emotion reduces gift value by 35%)
+                const beautyMult = 1 + (this.upgrades.beauty.level - 1) * 0.25;
+                const outfitMult = 1 + (this.upgrades.outfit.level - 1) * 0.22;
+                const levelMult = 1 + (this.starLevel - 1) * 0.1;
+                const moodMult = this.sadTimer > 0 ? 0.65 : 1.0;
+                const earned = Math.max(1, Math.round(g.value * beautyMult * levelMult * this.combo * moodMult * 0.65));
 
-                this.beans += earned;
-                this.gainXP(Math.max(5, Math.round(g.value * 0.45)));
-                this.girlExcitedTimer = 0.55;
+                this.diamonds += earned;
+                this.gainXP(Math.max(4, Math.round(g.value * 1.1)));
+                this.viewers += g.golden ? 45 : 7;
 
                 if (this.pkActive) {
-                    const pkPoints = Math.round(earned * (1 + (this.upgrades.hype.level - 1) * 0.25));
+                    const pkPoints = Math.round(earned * 3 * outfitMult);
                     this.pkMyScore += pkPoints;
                 }
 
-                audio.playPop(this.combo, Boolean(g.golden));
-                triggerHaptic(g.golden ? [18, 25, 18] : 10);
-                this.spawnParticles(g.x, g.y, g.color, g.golden ? 20 : 11);
-                this.addFloatingText(
-                    g.x,
-                    g.y,
-                    `+${earned} 💎${this.combo > 1.2 ? ` (x${this.combo.toFixed(1)})` : ''}`,
-                    g.golden ? '#fde047' : '#ffffff',
-                    g.golden ? 20 : 15
-                );
+                audio.playPop(this.combo, g.golden);
+                triggerHaptic(g.golden ? [15, 20, 25] : 10);
+                this.spawnParticles(g.x, g.y, g.color, g.golden ? 22 : 12);
+                this.addFloatingText(g.x, g.y, `+${earned} 💎`, g.golden ? '#fde047' : '#67e8f9', g.golden ? 20 : 16);
 
                 if (g.golden) {
-                    const fan = CHAT_MESSAGES[Math.floor(Math.random() * CHAT_MESSAGES.length)];
-                    this.addChatMessage(fan.user, `Sent ${g.emoji} ${g.name}!! (+${earned})`, 'text-amber-300 font-bold');
+                    const fan = VIEWER_NAMES[Math.floor(Math.random() * VIEWER_NAMES.length)];
+                    this.addChatMessage(fan, `Sent ${g.emoji} ${g.name}! (+${earned} 💎)`, 'text-amber-300 font-bold');
                 }
 
                 this.updateUI();
@@ -974,27 +847,94 @@
                 this.xp += amount;
                 while (this.xp >= this.xpToNext) {
                     this.xp -= this.xpToNext;
-                    this.level++;
-                    this.xpToNext = Math.round(this.xpToNext * 1.38);
-                    this.viewers += 650 * this.level;
+                    this.starLevel++;
+                    this.xpToNext = Math.floor(this.xpToNext * 1.45);
+                    this.viewers += 450 * this.starLevel;
                     audio.playUpgrade();
-                    triggerHaptic([20, 40, 20]);
-                    this.spawnParticles(this.width * 0.5, this.height * 0.45, '#38bdf8', 30);
-                    this.addFloatingText(this.width * 0.5, this.height * 0.38, `⭐ LEVEL ${this.level} IDOL! ⭐`, '#67e8f9', 24);
-                    this.addChatMessage('System', `🎉 Mina reached Star Level ${this.level}! Viewers surging!`, 'text-cyan-300 font-bold');
+                    this.addFloatingText(this.width * 0.5, this.height * 0.35, `⭐ STAR LEVEL ${this.starLevel}!`, '#fde047', 24);
+                    this.addChatMessage('System', `🎉 ${this.streamerName} reached Star Level ${this.starLevel}!`, 'text-pink-300 font-bold');
                 }
             }
 
+            /**
+             * PK BATTLE INVITE & RUSH FLOW
+             */
+            triggerPKInvite() {
+                if (this.pkActive || this.pkInviteActive) return;
+                this.pkInviteActive = true;
+                this.pkRivalName = RIVAL_STREAMERS[Math.floor(Math.random() * RIVAL_STREAMERS.length)];
+                document.getElementById('invite-rival-name').textContent = this.pkRivalName;
+                document.getElementById('pk-invite-modal').classList.remove('hidden');
+                audio.playPKAlert();
+                triggerHaptic([30, 40, 30]);
+            }
+
+            declinePK() {
+                this.pkInviteActive = false;
+                this.pkCooldown = 20;
+                document.getElementById('pk-invite-modal').classList.add('hidden');
+            }
+
+            acceptPK() {
+                audio.init();
+                this.pkInviteActive = false;
+                this.pkActive = true;
+                this.pkTimer = 20;
+                this.pkMyScore = 100;
+                this.pkRivalScore = 100;
+
+                document.getElementById('pk-invite-modal').classList.add('hidden');
+                document.getElementById('pk-bar-container').classList.remove('hidden');
+                document.getElementById('pk-rival-name').textContent = this.pkRivalName;
+
+                this.addChatMessage('PK Bot', `⚔️ MIXED PK RUSH vs ${this.pkRivalName}! Catch gifts & dodge 👎 hate!`, 'text-rose-300 font-bold');
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => this.spawnGift(false), i * 160);
+                }
+            }
+
+            endPK() {
+                this.pkActive = false;
+                this.pkCooldown = 26;
+                document.getElementById('pk-bar-container').classList.add('hidden');
+
+                const won = this.pkMyScore >= this.pkRivalScore;
+                const bonus = won
+                    ? Math.max(40, Math.round(this.pkMyScore * 0.22))
+                    : Math.max(15, Math.round(this.pkMyScore * 0.08));
+                this.diamonds += bonus;
+                this.viewers += won ? 850 : 220;
+
+                document.getElementById('pk-result-emoji').textContent = won ? '🏆' : '💪';
+                document.getElementById('pk-result-title').textContent = won ? 'PK VICTORY!' : 'CLOSE BATTLE!';
+                document.getElementById('pk-result-desc').textContent = won
+                    ? `You defeated ${this.pkRivalName} (${this.pkMyScore.toLocaleString()} vs ${this.pkRivalScore.toLocaleString()}) and won +${bonus.toLocaleString()} 💎!`
+                    : `${this.pkRivalName} edged ahead (${this.pkMyScore.toLocaleString()} vs ${this.pkRivalScore.toLocaleString()}). You earned +${bonus.toLocaleString()} 💎!`;
+
+                document.getElementById('pk-result-modal').classList.remove('hidden');
+                if (won) {
+                    audio.playUpgrade();
+                    this.spawnParticles(this.width * 0.5, this.height * 0.4, '#fbbf24', 35);
+                }
+                this.updateUI();
+            }
+
+            closePKResult() {
+                document.getElementById('pk-result-modal').classList.add('hidden');
+            }
+
+            /**
+             * PARTICLES, FLOATING TEXT & LIVE CHAT
+             */
             spawnParticles(x, y, color, count = 12) {
                 for (let i = 0; i < count; i++) {
                     const angle = Math.random() * Math.PI * 2;
-                    const speed = 60 + Math.random() * 210;
+                    const speed = 50 + Math.random() * 160;
                     this.particles.push({
-                        x,
-                        y,
+                        x, y,
                         vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed - 40,
-                        size: 3 + Math.random() * 4.5,
+                        vy: Math.sin(angle) * speed,
+                        size: 3 + Math.random() * 4,
                         color,
                         life: 0.45 + Math.random() * 0.35,
                         maxLife: 0.8
@@ -1002,126 +942,110 @@
                 }
             }
 
-            addFloatingText(x, y, text, color = '#fff', size = 16) {
+            addFloatingText(x, y, text, color = '#ffffff', size = 16) {
                 this.floatingTexts.push({
-                    x,
-                    y,
+                    x, y,
+                    vy: -55,
                     text,
                     color,
                     size,
-                    vy: -65,
-                    life: 0.95,
-                    maxLife: 0.95
+                    life: 0.95
                 });
             }
 
-            addChatMessage(user, text, colorClass = 'text-pink-200') {
-                const box = document.getElementById('chat-box');
-                if (!box) return;
+            addChatMessage(user, msg, colorClass = 'text-white') {
+                const feed = document.getElementById('chat-feed');
                 const row = document.createElement('div');
-                row.className = 'bg-black/45 backdrop-blur-sm px-2 py-0.5 rounded-lg border border-white/10 leading-snug';
-                row.innerHTML = `<span class="font-extrabold ${colorClass}">${user}:</span> <span class="text-white/95">${text}</span>`;
-                box.appendChild(row);
-                while (box.children.length > 6) {
-                    box.removeChild(box.firstChild);
-                }
-                box.scrollTop = box.scrollHeight;
-            }
-
-            updateUI() {
-                document.getElementById('beans-display').textContent = this.beans.toLocaleString();
-                document.getElementById('streamer-lvl-badge').textContent = `LVL ${this.level}`;
-                document.getElementById('viewer-count').textContent = this.viewers.toLocaleString();
-                document.getElementById('combo-display').textContent = `x${this.combo.toFixed(1)}`;
-
-                const pct = Math.min(100, Math.round((this.xp / this.xpToNext) * 100));
-                const xpBar = document.getElementById('xp-bar');
-                const xpText = document.getElementById('xp-text');
-                const mobBar = document.getElementById('mobile-xp-bar');
-                const mobText = document.getElementById('mobile-xp-text');
-                if (xpBar) xpBar.style.width = `${pct}%`;
-                if (xpText) xpText.textContent = `${this.xp} / ${this.xpToNext}`;
-                if (mobBar) mobBar.style.width = `${pct}%`;
-                if (mobText) mobText.textContent = `${this.xp}/${this.xpToNext}`;
-
-                // Upgrade buttons state
-                const upgKeys = ['mic', 'room', 'magnet', 'hype'];
-                upgKeys.forEach((key) => {
-                    const u = this.upgrades[key];
-                    const btn = document.getElementById(`upg-${key}`);
-                    const costEl = document.getElementById(`upg-${key}-cost`);
-                    const descEl = document.getElementById(`upg-${key}-desc`);
-                    const badgeEl = document.getElementById(`badge-${key}`);
-                    if (!btn) return;
-
-                    const canAfford = this.beans >= u.cost;
-                    btn.disabled = !canAfford;
-                    if (costEl) costEl.textContent = u.cost.toLocaleString();
-                    if (badgeEl) badgeEl.classList.toggle('hidden', !canAfford);
-
-                    if (descEl) {
-                        if (key === 'mic') descEl.textContent = `Lvl ${u.level} • +${(u.level - 1) * 30}% Val`;
-                        if (key === 'room') descEl.textContent = `Lvl ${u.level} • Stage ${u.level}`;
-                        if (key === 'magnet') descEl.textContent = u.level === 0 ? 'Lvl 0 • Auto-Pull' : `Lvl ${u.level} • Pull ${110 + u.level * 45}px`;
-                        if (key === 'hype') descEl.textContent = `Lvl ${u.level} • +${(u.level - 1) * 20}% PK`;
-                    }
-                });
-
-                // PK trigger button labels
-                const pkBtn = document.getElementById('manual-pk-btn');
-                const pkLabel = document.getElementById('pk-btn-label');
-                const mobPkBtn = document.getElementById('mobile-pk-fab');
-                const mobPkLabel = document.getElementById('mobile-pk-label');
-
-                if (this.pkActive) {
-                    if (pkLabel) pkLabel.textContent = 'PK LIVE!';
-                    if (mobPkLabel) mobPkLabel.textContent = 'LIVE!';
-                    if (pkBtn) pkBtn.disabled = true;
-                    if (mobPkBtn) mobPkBtn.disabled = true;
-                } else if (this.pkCooldown > 0) {
-                    const sec = Math.ceil(this.pkCooldown);
-                    if (pkLabel) pkLabel.textContent = `PK ${sec}s`;
-                    if (mobPkLabel) mobPkLabel.textContent = `${sec}s`;
-                    if (pkBtn) pkBtn.disabled = true;
-                    if (mobPkBtn) mobPkBtn.disabled = true;
-                } else {
-                    if (pkLabel) pkLabel.textContent = 'PK Ready!';
-                    if (mobPkLabel) mobPkLabel.textContent = 'PK!';
-                    if (pkBtn) pkBtn.disabled = false;
-                    if (mobPkBtn) mobPkBtn.disabled = false;
-                }
-
-                // Active PK HUD
-                if (this.pkActive) {
-                    document.getElementById('pk-my-score').textContent = this.pkMyScore.toLocaleString();
-                    document.getElementById('pk-rival-score').textContent = Math.round(this.pkRivalScore).toLocaleString();
-                    document.getElementById('pk-timer').textContent = `${Math.max(0, this.pkTimeLeft).toFixed(1)}s`;
-                    const total = Math.max(1, this.pkMyScore + this.pkRivalScore);
-                    const myPct = Math.min(92, Math.max(8, (this.pkMyScore / total) * 100));
-                    document.getElementById('pk-bar-fill').style.width = `${myPct}%`;
+                row.className = 'bg-slate-950/65 backdrop-blur-sm border border-white/10 rounded-full px-2.5 py-0.5 text-[10px] sm:text-xs truncate shadow';
+                row.innerHTML = `<span class="font-bold text-pink-300">${user}:</span> <span class="${colorClass}">${msg}</span>`;
+                feed.appendChild(row);
+                while (feed.children.length > 3) {
+                    feed.removeChild(feed.firstChild);
                 }
             }
 
             /**
-             * MAIN SIMULATION & RENDER LOOP
+             * UI SYNCHRONIZATION
              */
-            loop(now) {
-                if (!this.isRunning) return;
-                const dt = Math.min(0.05, (now - this.lastTime) / 1000);
-                this.lastTime = now;
+            updateUI() {
+                document.getElementById('streamer-name-display').textContent = this.streamerName;
+                document.getElementById('agency-name-display').textContent = this.agencyName;
+                document.getElementById('pk-my-name').textContent = this.streamerName;
 
-                this.update(dt);
-                this.render();
+                document.getElementById('beans-count').textContent = Math.floor(this.diamonds).toLocaleString();
+                document.getElementById('money-count').textContent = '$' + Math.floor(this.money).toLocaleString();
+                document.getElementById('exchange-btn').disabled = this.diamonds <= 0;
 
-                requestAnimationFrame((t) => this.loop(t));
+                document.getElementById('viewer-count').textContent = Math.floor(this.viewers).toLocaleString();
+                document.getElementById('level-badge').textContent = `LV.${this.starLevel}`;
+
+                const xpPct = Math.min(100, (this.xp / this.xpToNext) * 100);
+                document.getElementById('xp-bar').style.width = `${xpPct}%`;
+                document.getElementById('xp-text').textContent = `${this.xp} / ${this.xpToNext}`;
+
+                const moodEl = document.getElementById('mood-badge');
+                if (this.sadTimer > 0) {
+                    moodEl.classList.remove('hidden');
+                    moodEl.textContent = `😢 Upset ${Math.ceil(this.sadTimer)}s (-Gifts)`;
+                } else {
+                    moodEl.classList.add('hidden');
+                }
+
+                const comboEl = document.getElementById('combo-badge');
+                if (this.combo > 1.05) {
+                    comboEl.classList.remove('hidden');
+                    comboEl.textContent = `${this.combo.toFixed(1)}x`;
+                } else {
+                    comboEl.classList.add('hidden');
+                }
+
+                // Update Decoration & Beauty Effect buttons (uses Cash 💵)
+                const b = this.upgrades.beauty;
+                document.getElementById('upg-beauty-desc').textContent = `Lvl ${b.level} • +${(b.level - 1) * 25}% Charm`;
+                document.getElementById('upg-beauty-cost').textContent = b.cost.toLocaleString();
+                document.getElementById('upg-beauty').disabled = this.money < b.cost;
+                document.getElementById('badge-beauty').classList.toggle('hidden', this.money < b.cost);
+
+                const d = this.upgrades.decor;
+                document.getElementById('upg-decor-desc').textContent = `Lvl ${d.level} • Room Stage ${d.level}`;
+                document.getElementById('upg-decor-cost').textContent = d.cost.toLocaleString();
+                document.getElementById('upg-decor').disabled = this.money < d.cost;
+                document.getElementById('badge-decor').classList.toggle('hidden', this.money < d.cost);
+
+                const o = this.upgrades.outfit;
+                document.getElementById('upg-outfit-desc').textContent = `Lvl ${o.level} • +${(o.level - 1) * 22}% PK`;
+                document.getElementById('upg-outfit-cost').textContent = o.cost.toLocaleString();
+                document.getElementById('upg-outfit').disabled = this.money < o.cost;
+                document.getElementById('badge-outfit').classList.toggle('hidden', this.money < o.cost);
+
+                const a = this.upgrades.aura;
+                document.getElementById('upg-aura-desc').textContent = a.level === 0 ? 'Unlock • Petal Halo' : `Lvl ${a.level} • Charm Pull`;
+                document.getElementById('upg-aura-cost').textContent = a.cost.toLocaleString();
+                document.getElementById('upg-aura').disabled = this.money < a.cost;
+                document.getElementById('badge-aura').classList.toggle('hidden', this.money < a.cost);
             }
 
+            /**
+             * SIMULATION STEP
+             */
             update(dt) {
+                if (!this.isLive || this.isPaused) return;
                 this.time += dt;
-                if (this.girlExcitedTimer > 0) this.girlExcitedTimer -= dt;
+
+                // Sad emotion recovery timer
+                if (this.sadTimer > 0) {
+                    this.sadTimer = Math.max(0, this.sadTimer - dt);
+                    if (this.sadTimer === 0) {
+                        this.addChatMessage('System', `💖 ${this.streamerName} cheered back up! Gift rate restored!`, 'text-pink-300 font-bold');
+                    }
+                    this.updateUI();
+                }
+
+                // Stop singing melody when sad/upset
+                audio.updateSinging(dt, this.isLive && this.sadTimer <= 0);
 
                 // Combo decay
-                if (this.comboTimer > 0) {
+                if (this.combo > 1.0) {
                     this.comboTimer -= dt;
                     if (this.comboTimer <= 0) {
                         this.combo = 1.0;
@@ -1129,95 +1053,35 @@
                     }
                 }
 
-                // Spawn gifts (faster with Room Glam & during PK Gift Rush!)
-                const roomBonus = (this.upgrades.room.level - 1) * 0.08;
-                const spawnInterval = this.pkActive
-                    ? Math.max(0.14, 0.28 - roomBonus * 0.4)
-                    : Math.max(0.28, 0.72 - roomBonus);
+                // Gift spawning (slower gift rate when sad/upset!)
+                const sadPenaltyMult = this.sadTimer > 0 ? 1.75 : 1.0;
+                const baseInterval = (this.pkActive
+                    ? 0.24
+                    : Math.max(0.45, 1.15 - (this.upgrades.decor.level - 1) * 0.05)) * sadPenaltyMult;
 
-                this.spawnTimer -= dt;
-                if (this.spawnTimer <= 0) {
+                this.spawnTimer += dt;
+                if (this.spawnTimer >= baseInterval) {
+                    this.spawnTimer = 0;
                     this.spawnGift();
-                    this.spawnTimer = spawnInterval;
                 }
 
-                // Musical notes floating from Mina's mic
-                this.noteTimer -= dt;
-                if (this.noteTimer <= 0) {
-                    this.noteTimer = 0.75;
-                    const notes = ['♪', '♫', '♬', '✨'];
-                    this.musicNotes.push({
-                        char: notes[Math.floor(Math.random() * notes.length)],
-                        x: this.width * 0.5 + (Math.random() - 0.5) * 60,
-                        y: this.height * 0.46,
-                        vx: (Math.random() - 0.5) * 45,
-                        vy: -45 - Math.random() * 35,
-                        life: 1.6,
-                        maxLife: 1.6
-                    });
-                }
-
-                // Ambient fan chat messages
-                this.chatTimer -= dt;
-                if (this.chatTimer <= 0) {
-                    this.chatTimer = this.pkActive ? 1.8 : 3.4;
-                    const msg = CHAT_MESSAGES[Math.floor(Math.random() * CHAT_MESSAGES.length)];
-                    this.addChatMessage(msg.user, msg.text, msg.color);
-                }
-
-                // PK Invite & Battle timers
-                if (this.pkInviteActive) {
-                    this.pkInviteTimer -= dt;
-                    const cdEl = document.getElementById('invite-countdown');
-                    if (cdEl) cdEl.textContent = `${Math.max(1, Math.ceil(this.pkInviteTimer))}s`;
-                    if (this.pkInviteTimer <= 0) {
-                        this.declinePK();
-                    }
-                } else if (this.pkActive) {
-                    this.pkTimeLeft -= dt;
-                    this.pkRivalScore += this.pkRivalRate * dt * (0.75 + Math.random() * 0.55);
-                    if (this.pkTimeLeft <= 0) {
-                        this.endPK();
-                    }
-                    this.updateUI();
-                } else if (this.pkCooldown > 0) {
-                    this.pkCooldown -= dt;
-                    if (this.pkCooldown <= 0) {
-                        this.pkCooldown = 0;
-                        this.triggerPKInvite();
-                    }
-                    this.updateUI();
-                }
-
-                // Update falling gifts + Gift Magnet pull
-                const magnetLvl = this.upgrades.magnet.level;
-                const magnetRadius = magnetLvl > 0 ? 110 + magnetLvl * 45 : 0;
-                const magnetForce = 320 + magnetLvl * 140;
+                // Sparkle FX Aura gentle pull toward pointer
+                const auraLvl = this.upgrades.aura.level;
+                const pullRadius = auraLvl > 0 ? 95 + auraLvl * 28 : 0;
 
                 for (let i = this.gifts.length - 1; i >= 0; i--) {
                     const g = this.gifts[i];
-                    g.wobble += dt * 4;
-                    g.x += g.vx * dt + Math.sin(g.wobble) * 28 * dt;
+                    g.wobble += dt * 3.5;
+                    g.x += (g.vx + Math.sin(g.wobble) * 18) * dt;
                     g.y += g.vy * dt;
 
-                    // Keep inside screen horizontally
-                    if (g.x < 32) { g.x = 32; g.vx = Math.abs(g.vx); }
-                    if (g.x > this.width - 32) { g.x = this.width - 32; g.vx = -Math.abs(g.vx); }
-
-                    // Magnet pulls non-troll gifts toward active pointer or center stage
-                    if (!g.isTroll && magnetLvl > 0) {
-                        const targetX = this.pointer.isDown ? this.pointer.x : this.width * 0.5;
-                        const targetY = this.pointer.isDown ? this.pointer.y : this.height * 0.52;
-                        const dx = targetX - g.x;
-                        const dy = targetY - g.y;
+                    if (pullRadius > 0 && !g.isBomb && this.pointer.active) {
+                        const dx = this.pointer.x - g.x;
+                        const dy = this.pointer.y - g.y;
                         const dist = Math.hypot(dx, dy);
-                        if (dist > 1 && dist < magnetRadius) {
-                            g.x += (dx / dist) * magnetForce * dt;
-                            g.y += (dy / dist) * magnetForce * dt;
-                            if (dist < g.radius + 16) {
-                                this.collectGift(i);
-                                continue;
-                            }
+                        if (dist > 5 && dist < pullRadius) {
+                            g.x += (dx / dist) * (170 + auraLvl * 35) * dt;
+                            g.y += (dy / dist) * (170 + auraLvl * 35) * dt;
                         }
                     }
 
@@ -1226,17 +1090,79 @@
                     }
                 }
 
-                // Update particles
+                // PK Invite & Battle Timers
+                if (!this.pkActive && !this.pkInviteActive) {
+                    this.pkCooldown -= dt;
+                    if (this.pkCooldown <= 0) {
+                        this.triggerPKInvite();
+                    }
+                } else if (this.pkActive) {
+                    this.pkTimer -= dt;
+                    this.pkRivalScore += Math.round((32 + this.starLevel * 12) * dt);
+
+                    document.getElementById('pk-timer').textContent = Math.max(0, Math.ceil(this.pkTimer));
+                    document.getElementById('pk-my-score').textContent = this.pkMyScore.toLocaleString();
+                    document.getElementById('pk-rival-score').textContent = this.pkRivalScore.toLocaleString();
+
+                    const total = Math.max(1, this.pkMyScore + this.pkRivalScore);
+                    const pct = Math.min(92, Math.max(8, (this.pkMyScore / total) * 100));
+                    document.getElementById('pk-progress-fill').style.width = `${pct}%`;
+
+                    if (this.pkTimer <= 0) {
+                        this.endPK();
+                    }
+                }
+
+                // Ambient Chat (reflects current positive vs negative feedback ratio)
+                this.chatTimer += dt;
+                if (this.chatTimer >= 3.2) {
+                    this.chatTimer = 0;
+                    const negRate = this.getNegativeRate();
+                    if (Math.random() < negRate) {
+                        const troll = HATER_NAMES[Math.floor(Math.random() * HATER_NAMES.length)];
+                        const negLine = NEGATIVE_CHAT_LINES[Math.floor(Math.random() * NEGATIVE_CHAT_LINES.length)];
+                        this.addChatMessage(troll, negLine, 'text-rose-300/90');
+                    } else {
+                        const fan = VIEWER_NAMES[Math.floor(Math.random() * VIEWER_NAMES.length)];
+                        const line = CHAT_LINES[Math.floor(Math.random() * CHAT_LINES.length)];
+                        this.addChatMessage(fan, line, 'text-slate-200');
+                    }
+                }
+
+                // Music notes floating from Mina's microphone (only when happy & singing)
+                if (this.sadTimer <= 0) {
+                    this.noteTimer += dt;
+                    if (this.noteTimer >= 0.72) {
+                        this.noteTimer = 0;
+                        const notes = ['🎵', '🎶', '♪', '💖'];
+                        this.musicNotes.push({
+                            x: this.width * 0.5 + (Math.random() - 0.5) * 45,
+                            y: this.height * 0.44,
+                            vx: (Math.random() - 0.5) * 35,
+                            vy: -42 - Math.random() * 25,
+                            char: notes[Math.floor(Math.random() * notes.length)],
+                            life: 1.8
+                        });
+                    }
+                }
+
+                for (let i = this.musicNotes.length - 1; i >= 0; i--) {
+                    const n = this.musicNotes[i];
+                    n.x += n.vx * dt;
+                    n.y += n.vy * dt;
+                    n.life -= dt;
+                    if (n.life <= 0) this.musicNotes.splice(i, 1);
+                }
+
                 for (let i = this.particles.length - 1; i >= 0; i--) {
                     const p = this.particles[i];
                     p.x += p.vx * dt;
                     p.y += p.vy * dt;
-                    p.vy += 240 * dt;
+                    p.vy += 220 * dt;
                     p.life -= dt;
                     if (p.life <= 0) this.particles.splice(i, 1);
                 }
 
-                // Update floating texts
                 for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
                     const ft = this.floatingTexts[i];
                     ft.y += ft.vy * dt;
@@ -1244,116 +1170,464 @@
                     if (ft.life <= 0) this.floatingTexts.splice(i, 1);
                 }
 
-                // Update musical notes
-                for (let i = this.musicNotes.length - 1; i >= 0; i--) {
-                    const n = this.musicNotes[i];
-                    n.x += n.vx * dt + Math.sin(this.time * 4 + i) * 14 * dt;
-                    n.y += n.vy * dt;
-                    n.life -= dt;
-                    if (n.life <= 0) this.musicNotes.splice(i, 1);
-                }
-
-                // Update swipe trail
                 for (let i = this.swipeTrail.length - 1; i >= 0; i--) {
                     this.swipeTrail[i].life -= dt;
                     if (this.swipeTrail[i].life <= 0) this.swipeTrail.splice(i, 1);
                 }
             }
 
+            /**
+             * DRAWS ANIMATED IDOL GIRL (Mina) WITH BEAUTY, OUTFIT & EMOTION STATES
+             */
+            drawStreamerGirl(ctx, cx, cy, scale = 1.0) {
+                const isSad = this.sadTimer > 0;
+                const sway = isSad ? Math.sin(this.time * 1.4) * 2 : Math.sin(this.time * 3.1) * 5;
+                const bob = isSad ? -4 : Math.abs(Math.sin(this.time * 6.2)) * 3.5;
+                const singPulse = isSad ? 0 : Math.max(0, Math.sin(this.time * 11));
+
+                const beautyLvl = this.upgrades.beauty.level;
+                const decorLvl = this.upgrades.decor.level;
+                const outfitLvl = this.upgrades.outfit.level;
+
+                ctx.save();
+                ctx.translate(cx + sway, cy - bob);
+                ctx.scale(scale, scale);
+
+                // Gaming / Princess Chair Backrest
+                ctx.fillStyle = decorLvl >= 3 ? '#701a75' : '#1e1b4b';
+                ctx.strokeStyle = decorLvl >= 2 ? '#f472b6' : '#a855f7';
+                ctx.lineWidth = 3;
+                drawRoundRect(ctx, -64, -72, 128, 138, 28);
+                ctx.fill();
+                ctx.stroke();
+
+                // Hair Back Layer (Long flowing twin-tails)
+                ctx.fillStyle = beautyLvl >= 3 ? '#581c87' : '#3b0764';
+                ctx.beginPath();
+                ctx.ellipse(-44, 5, 22, 58, 0.18, 0, Math.PI * 2);
+                ctx.ellipse(44, 5, 22, 58, -0.18, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Torso / Idol Dress (Upgrades with Idol Outfit)
+                const dressGrad = ctx.createLinearGradient(0, 10, 0, 95);
+                if (outfitLvl >= 4) {
+                    dressGrad.addColorStop(0, '#fde047');
+                    dressGrad.addColorStop(1, '#ec4899');
+                } else if (outfitLvl >= 2) {
+                    dressGrad.addColorStop(0, '#f43f5e');
+                    dressGrad.addColorStop(1, '#9333ea');
+                } else {
+                    dressGrad.addColorStop(0, '#ec4899');
+                    dressGrad.addColorStop(1, '#7e22ce');
+                }
+                ctx.fillStyle = dressGrad;
+                ctx.beginPath();
+                ctx.moveTo(-36, 18);
+                ctx.lineTo(36, 18);
+                ctx.lineTo(48, 92);
+                ctx.lineTo(-48, 92);
+                ctx.closePath();
+                ctx.fill();
+
+                // Outfit Collar Ribbon & Jewel
+                ctx.fillStyle = outfitLvl >= 3 ? '#fef08a' : '#fbcfe8';
+                ctx.beginPath();
+                ctx.moveTo(-14, 18);
+                ctx.lineTo(0, 32);
+                ctx.lineTo(14, 18);
+                ctx.closePath();
+                ctx.fill();
+
+                if (outfitLvl >= 2) {
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(0, 26, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Neck & Head
+                ctx.fillStyle = '#fde6d8';
+                ctx.fillRect(-10, -2, 20, 22);
+
+                ctx.beginPath();
+                ctx.arc(0, -30, 38, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Beauty Glow Skin Shimmer
+                if (beautyLvl >= 2) {
+                    ctx.strokeStyle = 'rgba(251, 207, 232, 0.55)';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+
+                // Hair Bangs
+                ctx.fillStyle = beautyLvl >= 3 ? '#6b21a8' : '#4c1d95';
+                ctx.beginPath();
+                ctx.arc(0, -36, 40, Math.PI, Math.PI * 2);
+                ctx.lineTo(38, -20);
+                ctx.lineTo(16, -34);
+                ctx.lineTo(0, -20);
+                ctx.lineTo(-16, -34);
+                ctx.lineTo(-38, -20);
+                ctx.closePath();
+                ctx.fill();
+
+                // Hair Shine Highlight
+                if (beautyLvl >= 2) {
+                    ctx.strokeStyle = 'rgba(244, 114, 182, 0.65)';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, -40, 28, Math.PI * 1.2, Math.PI * 1.8);
+                    ctx.stroke();
+                }
+
+                // Cat-Ear Headphones (Upgrades with Idol Outfit)
+                const earColor = outfitLvl >= 3 ? '#fbbf24' : '#f472b6';
+                ctx.fillStyle = earColor;
+                ctx.beginPath();
+                ctx.moveTo(-34, -56);
+                ctx.lineTo(-24, -84);
+                ctx.lineTo(-10, -64);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(34, -56);
+                ctx.lineTo(24, -84);
+                ctx.lineTo(10, -64);
+                ctx.closePath();
+                ctx.fill();
+
+                // Princess Tiara Crown (Unlocked at Idol Outfit Lvl 3+)
+                if (outfitLvl >= 3) {
+                    ctx.fillStyle = '#fde047';
+                    ctx.strokeStyle = '#ca8a04';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(-16, -68);
+                    ctx.lineTo(-12, -84);
+                    ctx.lineTo(-4, -74);
+                    ctx.lineTo(0, -88);
+                    ctx.lineTo(4, -74);
+                    ctx.lineTo(12, -84);
+                    ctx.lineTo(16, -68);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Headphone Ear Cups
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = earColor;
+                ctx.lineWidth = 3;
+                drawRoundRect(ctx, -47, -45, 13, 28, 6);
+                ctx.fill();
+                ctx.stroke();
+                drawRoundRect(ctx, 34, -45, 13, 28, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                // Eyes (Sad / Teary when hit by negative feedback)
+                if (isSad) {
+                    ctx.strokeStyle = '#3b0764';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(-24, -42);
+                    ctx.lineTo(-9, -46);
+                    ctx.moveTo(24, -42);
+                    ctx.lineTo(9, -46);
+                    ctx.stroke();
+
+                    ctx.strokeStyle = '#1e1b4b';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(-15, -31, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(15, -31, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+                    ctx.stroke();
+
+                    const tearDrop = (this.time * 18) % 14;
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(-22, -25 + tearDrop, 3, 0, Math.PI * 2);
+                    ctx.arc(22, -25 + tearDrop, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.beginPath();
+                    ctx.ellipse(-15, -32, 6.5, 8.5, 0, 0, Math.PI * 2);
+                    ctx.ellipse(15, -32, 6.5, 8.5, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(-17, -35, 2.6, 0, Math.PI * 2);
+                    ctx.arc(13, -35, 2.6, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Beauty Glow Rosy Blush
+                ctx.fillStyle = `rgba(244, 63, 94, ${Math.min(0.65, 0.25 + beautyLvl * 0.08)})`;
+                ctx.beginPath();
+                ctx.ellipse(-24, -22, 8, 4.5, 0, 0, Math.PI * 2);
+                ctx.ellipse(24, -22, 8, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Mouth (Frown when sad vs Singing smile when happy)
+                if (isSad) {
+                    ctx.strokeStyle = '#e11d48';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, -11, 7, Math.PI * 1.15, Math.PI * 1.85);
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = beautyLvl >= 3 ? '#e11d48' : '#fb7185';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -16, 6 + singPulse * 3, 4 + singPulse * 5, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Studio Microphone & Stand
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(0, 96);
+                ctx.lineTo(0, 12);
+                ctx.stroke();
+
+                const micGrad = ctx.createLinearGradient(-10, -4, 10, 16);
+                micGrad.addColorStop(0, beautyLvl >= 3 ? '#fde047' : '#f472b6');
+                micGrad.addColorStop(1, '#6366f1');
+                ctx.fillStyle = micGrad;
+                drawRoundRect(ctx, -10, -4, 20, 22, 9);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            /**
+             * FULL FRAME RENDERER (Room Decorations + Sparkle FX + Mina + Gifts)
+             */
             render() {
                 const ctx = this.ctx;
                 const w = this.width;
                 const h = this.height;
-                const roomLvl = this.upgrades.room.level;
+                const decorLvl = this.upgrades.decor.level;
+                const auraLvl = this.upgrades.aura.level;
 
-                // 1. Studio Neon Backdrop (evolves with Room Glam level)
+                // 1. Studio Neon Backdrop (Evolves with Room Decor)
                 const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
                 if (this.pkActive) {
-                    bgGrad.addColorStop(0, '#2a0826');
-                    bgGrad.addColorStop(0.5, '#3b0a3e');
-                    bgGrad.addColorStop(1, '#140724');
-                } else if (roomLvl >= 4) {
-                    bgGrad.addColorStop(0, '#1e0b3b');
-                    bgGrad.addColorStop(0.55, '#35125e');
-                    bgGrad.addColorStop(1, '#120726');
+                    bgGrad.addColorStop(0, '#3b0764');
+                    bgGrad.addColorStop(0.5, '#4c0519');
+                    bgGrad.addColorStop(1, '#090514');
+                } else if (decorLvl >= 3) {
+                    bgGrad.addColorStop(0, '#2e1065');
+                    bgGrad.addColorStop(0.55, '#4a044e');
+                    bgGrad.addColorStop(1, '#090514');
                 } else {
-                    bgGrad.addColorStop(0, '#160a2c');
-                    bgGrad.addColorStop(0.6, '#261147');
-                    bgGrad.addColorStop(1, '#100621');
+                    bgGrad.addColorStop(0, '#1e1035');
+                    bgGrad.addColorStop(0.55, '#2b0b3f');
+                    bgGrad.addColorStop(1, '#090514');
                 }
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                // 2. Ambient Studio Spotlights & Ring Light Glow
-                const stageX = w * 0.5;
-                const stageY = h * 0.54;
-                const spotRadius = Math.min(w, h) * (0.45 + Math.min(roomLvl * 0.04, 0.25));
-                const ringGlow = ctx.createRadialGradient(stageX, stageY - 30, 15, stageX, stageY - 30, spotRadius);
-                ringGlow.addColorStop(0, this.pkActive ? 'rgba(244, 63, 94, 0.34)' : 'rgba(236, 72, 153, 0.28)');
-                ringGlow.addColorStop(0.55, 'rgba(139, 92, 246, 0.14)');
-                ringGlow.addColorStop(1, 'rgba(19, 9, 36, 0)');
-                ctx.fillStyle = ringGlow;
-                ctx.fillRect(0, 0, w, h);
+                // Room Decor Stage 2+: Twinkling Fairy String Lights
+                if (decorLvl >= 2) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, h * 0.14);
+                    ctx.quadraticCurveTo(w * 0.5, h * 0.22, w, h * 0.14);
+                    ctx.stroke();
 
-                // Neon LED Wall Bars
-                ctx.save();
-                ctx.strokeStyle = this.pkActive ? 'rgba(251, 113, 133, 0.45)' : 'rgba(56, 189, 248, 0.32)';
-                ctx.lineWidth = 4;
+                    const bulbCount = Math.min(14, 6 + decorLvl * 2);
+                    for (let i = 1; i < bulbCount; i++) {
+                        const t = i / bulbCount;
+                        const bx = w * t;
+                        const by = h * 0.14 + Math.sin(t * Math.PI) * (h * 0.04);
+                        const twinkle = 0.5 + 0.5 * Math.sin(this.time * 5 + i);
+                        ctx.fillStyle = i % 2 === 0
+                            ? `rgba(244, 114, 182, ${0.45 + twinkle * 0.55})`
+                            : `rgba(253, 224, 71, ${0.45 + twinkle * 0.55})`;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 4 + twinkle * 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                // Room Decor Stage 3+: Neon Wall Signs (Heart & Star)
+                if (decorLvl >= 3) {
+                    ctx.save();
+                    ctx.font = '28px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.globalAlpha = 0.75 + Math.sin(this.time * 4) * 0.2;
+                    ctx.fillText('💖', w * 0.16, h * 0.28);
+                    ctx.fillText('🌟', w * 0.84, h * 0.28);
+                    ctx.restore();
+                }
+
+                // 2. Ring Light Halo Behind Mina
+                const ringX = w * 0.5;
+                const ringY = h * 0.45;
+                const baseRingR = Math.min(w, h) * 0.26;
+                const ringR = baseRingR + Math.sin(this.time * 6) * 4;
+
+                const glow = ctx.createRadialGradient(ringX, ringY, ringR * 0.2, ringX, ringY, ringR * 1.45);
+                glow.addColorStop(0, this.pkActive ? 'rgba(244, 63, 94, 0.34)' : 'rgba(236, 72, 153, 0.28)');
+                glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = glow;
                 ctx.beginPath();
-                ctx.moveTo(w * 0.12, h * 0.22);
-                ctx.lineTo(w * 0.12, h * 0.72);
-                ctx.moveTo(w * 0.88, h * 0.22);
-                ctx.lineTo(w * 0.88, h * 0.72);
+                ctx.arc(ringX, ringY, ringR * 1.45, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = this.pkActive ? 'rgba(251, 191, 36, 0.75)' : 'rgba(244, 114, 182, 0.55)';
+                ctx.lineWidth = 6 + Math.min(6, this.upgrades.beauty.level);
+                ctx.beginPath();
+                ctx.arc(ringX, ringY, ringR, 0, Math.PI * 2);
                 ctx.stroke();
-                ctx.restore();
 
-                // 3. Draw Streamer Girl Mina on Center Stage
-                const girlScale = Math.min(1.15, Math.max(0.76, Math.min(w / 460, h / 740)));
-                this.drawStreamerGirl(ctx, stageX, stageY + 25, girlScale);
+                // Sparkle FX Aura Ring & Orbiting Petals
+                if (auraLvl > 0) {
+                    ctx.save();
+                    ctx.translate(ringX, ringY);
+                    ctx.rotate(this.time * 0.9);
+                    ctx.strokeStyle = 'rgba(103, 232, 249, 0.5)';
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([10, 12]);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, ringR + 18, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
 
-                // 4. Draw Floating Music Notes
-                ctx.save();
+                    const icons = ['✨', '🌸', '💖', '🦋'];
+                    const count = Math.min(10, 4 + auraLvl * 2);
+                    ctx.font = '18px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    for (let i = 0; i < count; i++) {
+                        const ang = (i / count) * Math.PI * 2;
+                        const px = Math.cos(ang) * (ringR + 18);
+                        const py = Math.sin(ang) * (ringR + 18);
+                        ctx.fillText(icons[i % icons.length], px, py);
+                    }
+                    ctx.restore();
+                }
+
+                // 3. Draw Animated Idol Girl (Mina)
+                const scale = Math.max(0.75, Math.min(1.25, Math.min(w, h) / 680));
+                this.drawStreamerGirl(ctx, ringX, ringY + 18 * scale, scale);
+
+                // 4. Studio Desk & Table Decorations
+                const deskY = ringY + 108 * scale;
+                const deskGrad = ctx.createLinearGradient(0, deskY, 0, h);
+                deskGrad.addColorStop(0, decorLvl >= 2 ? '#3b0764' : '#1e1b4b');
+                deskGrad.addColorStop(1, '#090514');
+                ctx.fillStyle = deskGrad;
+                ctx.fillRect(0, deskY, w, h - deskY);
+
+                ctx.strokeStyle = decorLvl >= 2 ? '#f472b6' : '#6366f1';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, deskY);
+                ctx.lineTo(w, deskY);
+                ctx.stroke();
+
+                if (decorLvl >= 2) {
+                    ctx.font = '24px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('🧸', w * 0.22, deskY - 12);
+                    if (decorLvl >= 3) ctx.fillText('💐', w * 0.78, deskY - 12);
+                    if (decorLvl >= 4) ctx.fillText('🏆', w * 0.32, deskY - 12);
+                }
+
+                // 5. Floating Music Notes
+                ctx.font = '20px sans-serif';
                 ctx.textAlign = 'center';
                 for (const n of this.musicNotes) {
-                    const alpha = Math.max(0, n.life / n.maxLife);
-                    ctx.globalAlpha = alpha;
-                    ctx.font = 'bold 20px Fredoka, sans-serif';
-                    ctx.fillStyle = '#f472b6';
+                    ctx.globalAlpha = Math.min(1, n.life);
                     ctx.fillText(n.char, n.x, n.y);
                 }
-                ctx.restore();
+                ctx.globalAlpha = 1;
 
-                // 5. Draw Falling Gifts & Troll Items
+                // 6. Falling Gifts & Hater Bombs (Enhanced High-Visibility Orbs & Badges)
                 for (const g of this.gifts) {
                     ctx.save();
                     ctx.translate(g.x, g.y);
 
-                    // Glowing aura circle
-                    const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, g.radius + 10);
-                    aura.addColorStop(0, g.isTroll ? 'rgba(239, 68, 68, 0.45)' : 'rgba(255, 255, 255, 0.38)');
-                    aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                    ctx.fillStyle = aura;
+                    const pulse = 1 + Math.sin(this.time * 8 + g.wobble) * 0.08;
+
+                    // Outer soft radial halo so gifts pop against the neon background
+                    const auraGrad = ctx.createRadialGradient(0, 0, g.radius * 0.4, 0, 0, g.radius * 1.65 * pulse);
+                    if (g.isBomb) {
+                        auraGrad.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
+                        auraGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                    } else if (g.golden) {
+                        auraGrad.addColorStop(0, 'rgba(253, 224, 71, 0.72)');
+                        auraGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    } else {
+                        auraGrad.addColorStop(0, 'rgba(244, 114, 182, 0.55)');
+                        auraGrad.addColorStop(1, 'rgba(236, 72, 153, 0)');
+                    }
+                    ctx.fillStyle = auraGrad;
                     ctx.beginPath();
-                    ctx.arc(0, 0, g.radius + 10, 0, Math.PI * 2);
+                    ctx.arc(0, 0, g.radius * 1.65 * pulse, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Golden ring for rare gifts
-                    if (g.golden) {
-                        ctx.strokeStyle = '#fde047';
-                        ctx.lineWidth = 2.5;
-                        ctx.beginPath();
-                        ctx.arc(0, 0, g.radius + 2, 0, Math.PI * 2);
-                        ctx.stroke();
-                    }
+                    // High-contrast dark-tinted glass orb interior
+                    ctx.beginPath();
+                    ctx.arc(0, 0, g.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = g.isBomb
+                        ? 'rgba(69, 10, 10, 0.85)'
+                        : g.golden
+                            ? 'rgba(66, 32, 6, 0.82)'
+                            : 'rgba(30, 10, 48, 0.82)';
+                    ctx.fill();
 
-                    ctx.font = `${Math.round(g.radius * 1.45)}px sans-serif`;
+                    // Bright double-rim border
+                    ctx.lineWidth = g.golden ? 4 : 3;
+                    ctx.strokeStyle = g.isBomb ? '#ff4d4d' : (g.golden ? '#fde047' : '#ffffff');
+                    ctx.stroke();
+
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = g.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, g.radius - 3.5, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Crisp large gift emoji
+                    ctx.font = `${Math.round(g.radius * 1.25)}px sans-serif`;
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(g.emoji, 0, 2);
+                    ctx.fillText(g.emoji, 0, 1);
+
+                    // High-contrast pill label below gift/bomb
+                    const labelText = g.isBomb ? 'HATE!' : `+${g.value}💎`;
+                    ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+                    const textW = ctx.measureText(labelText).width;
+                    const pillW = textW + 12;
+                    const pillH = 16;
+                    const pillY = g.radius + 4;
+
+                    ctx.fillStyle = g.isBomb ? 'rgba(185, 28, 28, 0.95)' : 'rgba(9, 5, 20, 0.92)';
+                    drawRoundRect(ctx, -pillW / 2, pillY, pillW, pillH, 8);
+                    ctx.fill();
+
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = g.isBomb ? '#fca5a5' : (g.golden ? '#fde047' : '#67e8f9');
+                    ctx.stroke();
+
+                    ctx.fillStyle = g.isBomb ? '#ffffff' : (g.golden ? '#fde047' : '#67e8f9');
+                    ctx.fillText(labelText, 0, pillY + pillH / 2 + 0.5);
+
                     ctx.restore();
                 }
 
-                // 6. Draw Swipe Ribbon Trail
+                // 7. Swipe Ribbon Trail
                 if (this.swipeTrail.length > 1) {
                     ctx.save();
                     ctx.lineCap = 'round';
@@ -1361,9 +1635,8 @@
                     for (let i = 1; i < this.swipeTrail.length; i++) {
                         const p0 = this.swipeTrail[i - 1];
                         const p1 = this.swipeTrail[i];
-                        const alpha = Math.max(0, p1.life / 0.24);
-                        ctx.strokeStyle = `rgba(244, 114, 182, ${alpha * 0.85})`;
-                        ctx.lineWidth = 10 * alpha;
+                        ctx.strokeStyle = `rgba(253, 224, 71, ${p1.life * 3.2})`;
+                        ctx.lineWidth = p1.life * 26;
                         ctx.beginPath();
                         ctx.moveTo(p0.x, p0.y);
                         ctx.lineTo(p1.x, p1.y);
@@ -1372,173 +1645,48 @@
                     ctx.restore();
                 }
 
-                // 7. Draw Sparkle Particles
+                // 8. Burst Particles
                 for (const p of this.particles) {
-                    ctx.save();
                     ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
                     ctx.fillStyle = p.color;
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                     ctx.fill();
-                    ctx.restore();
                 }
+                ctx.globalAlpha = 1;
 
-                // 8. Draw Floating Score Popups
+                // 9. Floating Score Popups
+                ctx.textAlign = 'center';
                 for (const ft of this.floatingTexts) {
-                    ctx.save();
-                    ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-                    ctx.font = `800 ${ft.size}px Fredoka, sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.strokeStyle = 'rgba(15, 10, 30, 0.85)';
+                    ctx.globalAlpha = Math.max(0, ft.life);
+                    ctx.font = `800 ${ft.size}px "Fredoka", sans-serif`;
+                    ctx.fillStyle = ft.color;
+                    ctx.strokeStyle = 'rgba(9, 5, 20, 0.85)';
                     ctx.lineWidth = 4;
                     ctx.strokeText(ft.text, ft.x, ft.y);
-                    ctx.fillStyle = ft.color;
                     ctx.fillText(ft.text, ft.x, ft.y);
-                    ctx.restore();
                 }
-            }
-
-            /**
-             * EXPRESSIVE ILLUSTRATED ANIME STREAMER GIRL (Canvas Vector Art)
-             * Sways to music, opens/closes mouth while singing, holds upgraded mic,
-             * sits in a gaming chair that upgrades with Room Glam!
-             */
-            drawStreamerGirl(ctx, cx, cy, scale = 1.0) {
-                const sway = Math.sin(this.time * 3.2) * 6;
-                const bounce = Math.abs(Math.sin(this.time * 6.4)) * 4;
-                const singOpen = 0.35 + Math.abs(Math.sin(this.time * 7.5)) * 0.65;
-                const micLvl = this.upgrades.mic.level;
-                const roomLvl = this.upgrades.room.level;
-
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.scale(scale, scale);
-
-                // Gaming Chair Backrest (upgrades color with Room Glam)
-                const chairGrad = ctx.createLinearGradient(0, -135, 0, 85);
-                if (roomLvl >= 3) {
-                    chairGrad.addColorStop(0, '#ec4899');
-                    chairGrad.addColorStop(1, '#4c1d95');
-                } else {
-                    chairGrad.addColorStop(0, '#334155');
-                    chairGrad.addColorStop(1, '#1e1b4b');
-                }
-                ctx.fillStyle = chairGrad;
-                ctx.beginPath();
-                ctx.roundRect(-72, -130, 144, 195, 36);
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-                ctx.lineWidth = 3;
-                ctx.stroke();
-
-                // Apply singing sway & bounce to Mina's body
-                ctx.translate(sway, -bounce);
-
-                // Back Hair
-                ctx.fillStyle = '#3b1d5e';
-                ctx.beginPath();
-                ctx.ellipse(0, -45, 68, 86, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Idol Outfit Torso
-                const dressGrad = ctx.createLinearGradient(0, -15, 0, 75);
-                dressGrad.addColorStop(0, this.level >= 3 ? '#f43f5e' : '#ec4899');
-                dressGrad.addColorStop(1, '#7e22ce');
-                ctx.fillStyle = dressGrad;
-                ctx.beginPath();
-                ctx.roundRect(-42, -12, 84, 82, 22);
-                ctx.fill();
-
-                // Neck & Head
-                ctx.fillStyle = '#ffe0d2';
-                ctx.fillRect(-10, -28, 20, 20);
-
-                ctx.beginPath();
-                ctx.arc(0, -64, 46, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Cat-Ear Headphones (glow brighter as level increases)
-                ctx.fillStyle = '#f472b6';
-                ctx.beginPath();
-                ctx.moveTo(-38, -96); ctx.lineTo(-26, -124); ctx.lineTo(-12, -102);
-                ctx.moveTo(38, -96); ctx.lineTo(26, -124); ctx.lineTo(12, -102);
-                ctx.fill();
-
-                // Front Bangs
-                ctx.fillStyle = '#4c2473';
-                ctx.beginPath();
-                ctx.arc(0, -72, 47, Math.PI, Math.PI * 2);
-                ctx.fill();
-
-                // Expressive Anime Eyes (happy curved eyes when excited/upgraded)
-                ctx.strokeStyle = '#2e1065';
-                ctx.fillStyle = '#2e1065';
-                ctx.lineWidth = 3.5;
-                if (this.girlExcitedTimer > 0) {
-                    ctx.beginPath();
-                    ctx.arc(-17, -62, 8, Math.PI, 0);
-                    ctx.stroke();
-                    ctx.beginPath();
-                    ctx.arc(17, -62, 8, Math.PI, 0);
-                    ctx.stroke();
-                } else {
-                    ctx.beginPath();
-                    ctx.ellipse(-17, -60, 6.5, 8.5, 0, 0, Math.PI * 2);
-                    ctx.ellipse(17, -60, 6.5, 8.5, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // Eye sparkles
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.arc(-19, -63, 2.5, 0, Math.PI * 2);
-                    ctx.arc(15, -63, 2.5, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Rosy Cheeks
-                ctx.fillStyle = 'rgba(251, 113, 133, 0.48)';
-                ctx.beginPath();
-                ctx.ellipse(-26, -49, 8, 4.5, 0, 0, Math.PI * 2);
-                ctx.ellipse(26, -49, 8, 4.5, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Singing Mouth
-                ctx.fillStyle = '#e11d48';
-                ctx.beginPath();
-                ctx.ellipse(0, -42, 7.5, 3 + singOpen * 6.5, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Streaming Desk Foreground
-                ctx.fillStyle = '#1e1b4b';
-                ctx.beginPath();
-                ctx.roundRect(-125, 58, 250, 32, 12);
-                ctx.fill();
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Studio Condenser Microphone (upgrades to Gold at Mic Lvl 3+)
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.moveTo(46, 58);
-                ctx.lineTo(28, 2);
-                ctx.stroke();
-
-                ctx.fillStyle = micLvl >= 3 ? '#fbbf24' : '#e2e8f0';
-                ctx.beginPath();
-                ctx.roundRect(16, -24, 22, 30, 11);
-                ctx.fill();
-                ctx.strokeStyle = micLvl >= 3 ? '#fef08a' : '#94a3b8';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                ctx.restore();
+                ctx.globalAlpha = 1;
             }
         }
 
-        // Instantiate global game controller
-        const game = new BigoStarGame();
+        // Instantiate globally on window so all HTML onclick handlers resolve safely
+        window.game = new BigoStarGame();
+        let lastTime = performance.now();
+
+        function gameLoop(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            window.game.update(dt);
+            window.game.render();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('load', () => {
+            lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        });
     </script>
 </body>
 </html>
