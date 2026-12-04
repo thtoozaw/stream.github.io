@@ -457,15 +457,15 @@
             { id: 'castle', name: 'ရွှေနန်းတော်', emoji: '🏰', value: 150, color: '#fde047', weight: 1, minDecor: 5, golden: true }
         ];
 
-        const RIVAL_STREAMERS = ['မေမြတ်နိုး', 'သဇင်နွယ်', 'နှင်းဝတ်ရည်', 'ခင်ဝင့်ဝါ', 'ယမင်းသူ'];
+        const RIVAL_STREAMERS = ['မေမြတ်နိုး', 'ခက်', 'စလီနာ', 'ခင်ဝင့်ဝါ', 'ယမင်းသူ'];
         const COUNTRY_RIVALS = [
             { flag: '🇹🇭', name: '🇹🇭 ထိုင်း (Bangkok Idol)', rewardMult: 2.5 },
             { flag: '🇰🇷', name: '🇰🇷 ကိုရီးယား (Seoul Star)', rewardMult: 2.8 },
             { flag: '🇯🇵', name: '🇯🇵 ဂျပန် (Tokyo Queen)', rewardMult: 3.0 },
             { flag: '🇸🇬', name: '🇸🇬 စင်္ကာပူ (SG Diva)', rewardMult: 2.6 }
         ];
-        const VIEWER_NAMES = ['ကိုကျော်', 'မောင်မောင်', 'အေးမြတ်', 'ရွှေမင်းသား', 'သဲလေး', 'စိန်ပွင့်', 'မြန်မာVIP'];
-        const HATER_NAMES = ['မနာလိုသူ', 'Troll_MM', 'စိတ်တိုသူ', 'အပြစ်တင်သူ', 'Hater_01'];
+        const VIEWER_NAMES = ['ကိုကျော်', 'Yi-Babba', 'အေးမြတ်', 'ရွှေမင်းသား', 'စလီနာ', 'စိန်ပွင့်', 'မြန်မာVIP'];
+        const HATER_NAMES = ['မနာလိုသူ', 'မင်းတုန်းမင်း', 'စိတ်တိုသူ', 'အပြစ်တင်သူ', 'Hater_01'];
         const CHAT_LINES = [
             'သီချင်းဆိုတာ အရမ်းနားထောင်ကောင်းတယ်ဗျို့ 🎤💖',
             'သနပ်ခါးပါးကွက်လေးနဲ့ အရမ်းချစ်ဖို့ကောင်းတယ် 🌹',
@@ -825,34 +825,48 @@
                         return;
                     }
 
-                    // Hit negative feedback -> Sad emotion & reduced gifts
+                    // Hater Bomb Hit: Mina gets sad/upset, loses combo & gets fewer gifts temporarily
                     this.combo = 1.0;
-                    this.comboTimer = 0;
                     this.sadTimer = 6.5;
-                    this.viewers = Math.max(250, this.viewers - 95);
-
+                    this.viewers = Math.max(120, this.viewers - 45);
                     audio.playBomb();
                     triggerHaptic([60, 40, 60]);
                     this.spawnBurst(g.x, g.y, '#ef4444', 18);
-                    this.addFloatingText(g.x, g.y, '😢 မကောင်းသည့်မှတ်ချက်!', '#fca5a5', 18);
+                    this.addFloatingText(g.x, g.y, '😢 စိတ်မကောင်းဖြစ်သွားပြီ!', '#f87171', 20);
+                    this.addChatMessage('စနစ်', '😢 မကောင်းသည့်မှတ်ချက်ကြောင့် စိတ်မကောင်းဖြစ်ပြီး လက်ဆောင်ရနှုန်း ခဏလျော့ကျသွားပါသည်!', 'text-rose-300 font-bold');
                     this.updateUI();
                     return;
                 }
 
-                // Random Lucky Box Mystery Outcome (Zero Diamond or Big Jackpot!)
+                // Random Lucky Box Mystery Outcome (More blank 0 💎 & small prizes, rare big jackpot!)
                 if (g.isLuckyBox) {
                     const roll = Math.random();
-                    if (roll < 0.35) {
-                        // 0 Diamond empty box
+                    if (roll < 0.52) {
+                        // 52% chance: 0 Diamond empty box
                         audio.playBomb();
                         triggerHaptic(35);
                         this.spawnBurst(g.x, g.y, '#94a3b8', 14);
                         this.addFloatingText(g.x, g.y, '😅 0 💎 (ဗလာ!)', '#cbd5e1', 20);
                         this.addChatMessage('ကံစမ်းမဲ', '🎁 ကံစမ်းမဲဘူး ဖွင့်လိုက်ရာ 0 💎 ဗလာဖြစ်သွားပါသည်!', 'text-slate-300');
+                    } else if (roll < 0.90) {
+                        // 38% chance: Small modest prize (3 - 15 💎)
+                        const beautyMult = 1 + (this.upgrades.beauty.level - 1) * 0.2;
+                        const smallPrize = Math.max(2, Math.round((3 + Math.random() * 12) * beautyMult));
+                        this.diamonds += smallPrize;
+                        this.viewers += Math.round(smallPrize * 1.5);
+                        this.xp += Math.round(smallPrize * 1.2);
+                        if (this.pkActive) {
+                            this.pkMyScore += smallPrize * 4;
+                        }
+                        audio.playPop(1.1, false);
+                        triggerHaptic(20);
+                        this.spawnBurst(g.x, g.y, '#38bdf8', 16);
+                        this.addFloatingText(g.x, g.y, `🎁 +${smallPrize} 💎 (ဆုသေး)`, '#67e8f9', 20);
+                        this.addChatMessage('ကံစမ်းမဲ', `🎁 Lucky Box မှ ဆုသေး +${smallPrize} 💎 ရရှိပါသည်!`, 'text-cyan-200');
                     } else {
-                        // Big Jackpot Prize!
+                        // 10% chance: Rare Big Jackpot Prize!
                         const beautyMult = 1 + (this.upgrades.beauty.level - 1) * 0.25;
-                        const jackpot = Math.round((45 + Math.random() * 110) * beautyMult);
+                        const jackpot = Math.round((45 + Math.random() * 95) * beautyMult);
                         this.diamonds += jackpot;
                         this.viewers += Math.round(jackpot * 2);
                         this.xp += Math.round(jackpot * 1.2);
@@ -896,6 +910,58 @@
                 triggerHaptic(g.golden ? 35 : 15);
                 this.spawnBurst(g.x, g.y, g.color, g.golden ? 22 : 12);
                 this.addFloatingText(g.x, g.y, `+${gainedDiamonds} 💎`, g.golden ? '#fde047' : '#67e8f9', g.golden ? 22 : 18);
+                this.updateUI();
+            }
+
+            /**
+             * EXCHANGE DIAMONDS (💎) TO MONEY / CASH (💵)
+             */
+            exchangeDiamondsToMoney() {
+                if (!this.isLive || this.isPaused || this.diamonds <= 0) return;
+                audio.init();
+                const convertedDiamonds = this.diamonds;
+                const earnedCash = convertedDiamonds * this.exchangeRate;
+                this.diamonds = 0;
+                this.money += earnedCash;
+
+                audio.playCashOut();
+                triggerHaptic([20, 30, 20]);
+                this.spawnBurst(this.width * 0.65, 65, '#34d399', 18);
+                this.addFloatingText(this.width * 0.5, this.height * 0.3, `💎 ${convertedDiamonds} ➔ 💵 $${earnedCash.toLocaleString()}!`, '#34d399', 22);
+                this.addChatMessage('ငွေလဲကောင်တာ', `💵 စိန် ${convertedDiamonds.toLocaleString()} 💎 ကို ငွေသား $${earnedCash.toLocaleString()} သို့ လဲလှယ်ပြီးပါပြီ!`, 'text-emerald-300 font-bold');
+                this.updateUI();
+            }
+
+            /**
+             * PURCHASE DECORATION & BEAUTY EFFECT UPGRADES WITH CASH (💵)
+             */
+            buyUpgrade(type) {
+                if (!this.isLive || this.isPaused) return;
+                const item = this.upgrades[type];
+                if (!item || this.money < item.cost) return;
+
+                audio.init();
+                this.money -= item.cost;
+                item.level += 1;
+                item.cost = Math.round(item.cost * item.mult);
+
+                if (type === 'decor') {
+                    this.viewers += 350 * item.level;
+                } else if (type === 'beauty') {
+                    this.viewers += 220 * item.level;
+                }
+
+                const labels = {
+                    beauty: '💄 သနပ်ခါးနှင့် အလှပြင် အဆင့်တက်ပြီ!',
+                    decor: '🪞 အခန်းအလှဆင် အဆင့်တက်ပြီ!',
+                    outfit: '👗 မြန်မာဝတ်စုံနှင့် ရတနာ အသစ်ရပြီ!',
+                    aura: '✨ ပန်းပွင့်အလင်းတန်း အားကောင်းလာပြီ!'
+                };
+
+                audio.playUpgrade();
+                triggerHaptic([25, 35, 25]);
+                this.spawnBurst(this.width * 0.5, this.height * 0.45, '#fde047', 24);
+                this.addFloatingText(this.width * 0.5, this.height * 0.35, labels[type] || '✨ အဆင့်မြှင့်ပြီး!', '#fde047', 21);
                 this.updateUI();
             }
 
