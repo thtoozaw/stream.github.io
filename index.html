@@ -133,6 +133,10 @@
                 😢 စိတ်မကောင်းဖြစ် (လက်ဆောင်နည်း)
             </div>
 
+            <div id="admin-badge" class="hidden bg-indigo-600/95 border border-indigo-300/50 text-white font-display font-bold text-[10px] px-2.5 py-1 rounded-full shadow-lg shrink-0">
+                🛡️ Admin ကာကွယ်နေ: <span id="admin-timer">30</span>s
+            </div>
+
             <div id="combo-badge" class="hidden bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-display font-bold text-xs px-2.5 py-1 rounded-full shadow-lg shrink-0">
                 1.0x
             </div>
@@ -142,7 +146,7 @@
         <div id="pk-bar-container" class="hidden bg-slate-950/85 backdrop-blur-md border-2 border-rose-500/70 rounded-2xl p-2 shadow-2xl">
             <div class="flex items-center justify-between text-[11px] font-extrabold mb-1 px-1">
                 <span class="text-pink-300">👑 <span id="pk-my-name">သနပ်ခါးမေ</span>: <span id="pk-my-score">0</span></span>
-                <span class="bg-rose-600 text-white px-2 py-0.5 rounded-full text-[10px] tracking-wider">⚡ PK ပြိုင်ပွဲ <span id="pk-timer">20</span>s</span>
+                <span id="pk-mode-badge" class="bg-rose-600 text-white px-2 py-0.5 rounded-full text-[10px] tracking-wider">⚡ PK ပြိုင်ပွဲ <span id="pk-timer">20</span>s</span>
                 <span class="text-cyan-300"><span id="pk-rival-name">မေမြတ်နိုး</span>: <span id="pk-rival-score">0</span></span>
             </div>
             <div class="w-full h-3 bg-cyan-950 rounded-full overflow-hidden flex border border-white/20">
@@ -154,13 +158,13 @@
     <!-- CENTER FLOATING PK INVITE POPUP -->
     <div id="pk-invite-modal" class="hidden fixed inset-x-4 top-28 sm:top-32 z-30 flex justify-center pointer-events-none">
         <div class="pointer-events-auto pk-alert-card bg-gradient-to-br from-rose-950/95 via-purple-950/95 to-slate-950/95 border-2 border-amber-400 rounded-3xl p-4 max-w-sm w-full text-center shadow-2xl">
-            <div class="inline-block bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full tracking-wider mb-1">
+            <div id="pk-invite-tag" class="inline-block bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full tracking-wider mb-1">
                 ⚔️ PK စိန်ခေါ်မှု ရောက်လာပါပြီ!
             </div>
             <h2 class="font-display font-bold text-base sm:text-lg text-white">
                 <span id="invite-rival-name" class="text-amber-300">မေမြတ်နိုး</span> က PK ပြိုင်ရန် ဖိတ်ခေါ်နေပါသည်!
             </h2>
-            <p class="text-xs text-pink-200/90 mt-1">
+            <p id="pk-invite-desc" class="text-xs text-pink-200/90 mt-1">
                 လက်ခံပါက <strong>စက္ကန့် ၂၀ လက်ဆောင်မိုးကြီး</strong> နှင့် အပိုစိန်ဆုများ ရရှိပါမည်!
             </p>
             <div class="mt-3 flex gap-2">
@@ -233,8 +237,19 @@
 
     <!-- BOTTOM LIVE CHAT + DECORATION & BEAUTY EFFECT DOCK -->
     <footer class="relative z-20 pointer-events-none safe-bottom px-2.5 sm:px-5 flex flex-col gap-2">
-        <!-- Compact Live Chat Feed -->
-        <div id="chat-feed" class="max-w-[280px] sm:max-w-sm flex flex-col gap-1 overflow-hidden max-h-20 sm:max-h-24 justify-end"></div>
+        <!-- Compact Live Chat Feed + Hire Admin Button -->
+        <div class="flex items-end justify-between gap-2">
+            <div id="chat-feed" class="flex-1 max-w-[260px] sm:max-w-sm flex flex-col gap-1 overflow-hidden max-h-20 sm:max-h-24 justify-end"></div>
+
+            <!-- Hire Room Admin Shield Button -->
+            <button id="hire-admin-btn" onclick="window.game && window.game.hireAdmin()" class="pointer-events-auto shrink-0 px-3 py-2 rounded-2xl bg-gradient-to-r from-indigo-600/95 to-cyan-600/95 border border-cyan-300/45 shadow-xl flex items-center gap-1.5 active:scale-95 transition disabled:opacity-50 cursor-pointer">
+                <span class="text-base">🛡️</span>
+                <div class="text-left leading-tight">
+                    <div id="admin-btn-title" class="font-display font-bold text-[11px] text-white">Admin ငှားရန်</div>
+                    <div id="admin-btn-sub" class="text-[10px] font-extrabold text-emerald-300">30s • 💵$60</div>
+                </div>
+            </button>
+        </div>
 
         <!-- 2x2 Decoration & Beauty Effect Upgrade Grid (Uses Cash 💵) -->
         <div class="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 bg-slate-950/80 backdrop-blur-xl border border-white/15 p-2 rounded-2xl shadow-2xl">
@@ -443,6 +458,12 @@
         ];
 
         const RIVAL_STREAMERS = ['မေမြတ်နိုး', 'သဇင်နွယ်', 'နှင်းဝတ်ရည်', 'ခင်ဝင့်ဝါ', 'ယမင်းသူ'];
+        const COUNTRY_RIVALS = [
+            { flag: '🇹🇭', name: '🇹🇭 ထိုင်း (Bangkok Idol)', rewardMult: 2.5 },
+            { flag: '🇰🇷', name: '🇰🇷 ကိုရီးယား (Seoul Star)', rewardMult: 2.8 },
+            { flag: '🇯🇵', name: '🇯🇵 ဂျပန် (Tokyo Queen)', rewardMult: 3.0 },
+            { flag: '🇸🇬', name: '🇸🇬 စင်္ကာပူ (SG Diva)', rewardMult: 2.6 }
+        ];
         const VIEWER_NAMES = ['ကိုကျော်', 'မောင်မောင်', 'အေးမြတ်', 'ရွှေမင်းသား', 'သဲလေး', 'စိန်ပွင့်', 'မြန်မာVIP'];
         const HATER_NAMES = ['မနာလိုသူ', 'Troll_MM', 'စိတ်တိုသူ', 'အပြစ်တင်သူ', 'Hater_01'];
         const CHAT_LINES = [
@@ -510,16 +531,19 @@
                 this.time = 0;
                 this.spawnTimer = 0;
                 this.chatTimer = 0;
-                this.noteTimer = 0;
-
                 // PK Battle System
-                this.pkCooldown = 22;
+                this.pkCooldown = 24;
                 this.pkInviteActive = false;
                 this.pkActive = false;
+                this.isCountryPK = false;
                 this.pkTimer = 20;
                 this.pkMyScore = 0;
                 this.pkRivalScore = 0;
                 this.pkRivalName = 'မေမြတ်နိုး';
+
+                // Room Admin Shield System
+                this.adminTimer = 0;
+                this.adminCost = 60;
 
                 this.resize();
                 window.addEventListener('resize', () => this.resize());
@@ -594,9 +618,10 @@
                 this.isLive = true;
                 this.isPaused = false;
                 this.updateUI();
-                this.addChatMessage('စနစ်', `🔴 ${this.streamerName} (${this.agencyName}) Live စတင်ပါပြီ! 👎 မကောင်းသည့်မှတ်ချက်များကို ရှောင်ပါ!`, 'text-amber-300 font-bold');
-                for (let i = 0; i < 4; i++) {
-                    setTimeout(() => this.spawnGift(true), i * 320);
+                this.addChatMessage('စနစ်', `🔴 ${this.streamerName} (${this.agencyName}) Live စတင်ပါပြီ! အဆင့်မြှင့်ပြီး Country PK များ ဖွင့်လှစ်ပါ!`, 'text-amber-300 font-bold');
+                // Start with just 2 gentle starter gifts at low level
+                for (let i = 0; i < 2; i++) {
+                    setTimeout(() => this.spawnGift(true), i * 650);
                 }
             }
 
@@ -647,48 +672,19 @@
             }
 
             /**
-             * EXCHANGE DIAMONDS (💎) TO MONEY (💵)
+             * HIRE ROOM ADMIN (Blocks Negative Feedback for 30s)
              */
-            exchangeDiamondsToMoney() {
-                if (!this.isLive || this.isPaused || this.diamonds <= 0) return;
+            hireAdmin() {
+                if (!this.isLive || this.isPaused || this.adminTimer > 0 || this.money < this.adminCost) return;
                 audio.init();
-                const gainedCash = this.diamonds * this.exchangeRate;
-                const spentDiamonds = this.diamonds;
-                this.diamonds = 0;
-                this.money += gainedCash;
+                this.money -= this.adminCost;
+                this.adminTimer = 30;
+                this.adminCost = Math.round(this.adminCost * 1.35);
 
-                audio.playCashOut();
-                triggerHaptic(30);
-                this.addFloatingText(this.width * 0.5, this.height * 0.28, `+$${gainedCash.toLocaleString()} 💵`, '#34d399', 26);
-                this.addChatMessage('ဘဏ်', `💎 ${spentDiamonds.toLocaleString()} စိန်ကို 💵 $${gainedCash.toLocaleString()} သို့ လဲလှယ်ပြီးပါပြီ!`, 'text-emerald-300 font-bold');
-                this.updateUI();
-            }
-
-            /**
-             * BUY DECORATION OR BEAUTY EFFECT (Uses Cash 💵)
-             */
-            buyUpgrade(key) {
-                if (!this.isLive || this.isPaused) return;
-                const upg = this.upgrades[key];
-                if (!upg || this.money < upg.cost) return;
-
-                audio.init();
-                this.money -= upg.cost;
-                upg.level += 1;
-                upg.cost = Math.round(upg.cost * upg.mult);
-
-                this.viewers += 420 * upg.level;
                 audio.playUpgrade();
-                triggerHaptic([25, 30, 40]);
-
-                const names = {
-                    beauty: '💄 သနပ်ခါးနှင့် အလှပြင်',
-                    decor: '🪞 အခန်းအလှဆင်',
-                    outfit: '👗 မြန်မာဝတ်စုံနှင့် ရတနာ',
-                    aura: '✨ ပန်းပွင့်အလင်းတန်း'
-                };
-                this.addFloatingText(this.width * 0.5, this.height * 0.42, `${names[key]} LV.${upg.level}!`, '#fde047', 22);
-                this.addChatMessage('စနစ်', `🎉 ${names[key]} အဆင့် ${upg.level} သို့ တိုးမြှင့်လိုက်ပါပြီ!`, 'text-pink-300 font-bold');
+                triggerHaptic([20, 30, 20]);
+                this.addFloatingText(this.width * 0.5, this.height * 0.36, '🛡️ Admin စောင့်ရှောက်မှု 30s!', '#38bdf8', 22);
+                this.addChatMessage('Admin', '🛡️ Room Admin ရောက်ရှိပါပြီ! မကောင်းသည့်မှတ်ချက်များကို တားဆီးပေးပါမည်!', 'text-cyan-300 font-bold');
                 this.updateUI();
             }
 
@@ -698,6 +694,8 @@
              * and spikes into a mixed chaotic wave (16%-32%) during PK Battles!
              */
             getNegativeFeedbackRate() {
+                if (this.adminTimer > 0) return 0;
+
                 const totalLevels =
                     (this.upgrades.beauty.level - 1) +
                     (this.upgrades.decor.level - 1) +
@@ -711,7 +709,7 @@
             }
 
             /**
-             * SPAWN FALLING GIFT OR NEGATIVE HATER BOMB
+             * SPAWN FALLING GIFT, RANDOM LUCKY BOX, OR NEGATIVE HATER BOMB
              */
             spawnGift(forcePositive = false) {
                 const decorLvl = this.upgrades.decor.level;
@@ -723,19 +721,46 @@
                 const x = margin + Math.random() * Math.max(60, this.width - margin * 2);
                 const y = -36;
 
+                // Slower falling speed at low levels, gradually speeding up at higher levels
+                const levelSpeedFactor = Math.min(1.35, 0.65 + (this.starLevel - 1) * 0.07 + (decorLvl - 1) * 0.04);
+                const baseSpeed = this.pkActive
+                    ? (this.isCountryPK ? 175 : 155)
+                    : (115 * levelSpeedFactor);
+
                 if (isBomb) {
                     this.gifts.push({
                         x,
                         y,
-                        vx: (Math.random() - 0.5) * 35,
-                        vy: (this.pkActive ? 165 : 125) + Math.random() * 45,
+                        vx: (Math.random() - 0.5) * 30,
+                        vy: baseSpeed + 12 + Math.random() * 25,
                         radius: 30,
                         wobble: Math.random() * Math.PI * 2,
                         isBomb: true,
+                        isLuckyBox: false,
                         emoji: '👎',
                         color: '#ef4444',
                         value: 0,
                         golden: false
+                    });
+                    return;
+                }
+
+                // 14% chance for a Random Lucky Box (0 💎 or Mega Jackpot!)
+                if (!forcePositive && Math.random() < 0.14) {
+                    this.gifts.push({
+                        x,
+                        y,
+                        vx: (Math.random() - 0.5) * 32,
+                        vy: baseSpeed + Math.random() * 22,
+                        radius: 33,
+                        wobble: Math.random() * Math.PI * 2,
+                        isBomb: false,
+                        isLuckyBox: true,
+                        emoji: '🎁',
+                        color: '#fbbf24',
+                        value: 0,
+                        golden: true,
+                        name: 'ကံစမ်းမဲဘူး'
                     });
                     return;
                 }
@@ -760,11 +785,12 @@
                 this.gifts.push({
                     x,
                     y,
-                    vx: (Math.random() - 0.5) * 40,
-                    vy: (this.pkActive ? 155 : 115) + Math.random() * 45,
+                    vx: (Math.random() - 0.5) * 32,
+                    vy: baseSpeed + Math.random() * 25,
                     radius: chosen.golden ? 34 : 30,
                     wobble: Math.random() * Math.PI * 2,
                     isBomb: false,
+                    isLuckyBox: false,
                     emoji: chosen.emoji,
                     color: chosen.color,
                     value: finalValue,
@@ -790,6 +816,15 @@
                 this.gifts.splice(index, 1);
 
                 if (g.isBomb) {
+                    // If Room Admin is active, block the negative feedback!
+                    if (this.adminTimer > 0) {
+                        audio.playPop(1.2, false);
+                        triggerHaptic(15);
+                        this.spawnBurst(g.x, g.y, '#818cf8', 14);
+                        this.addFloatingText(g.x, g.y, '🛡️ Admin ကာကွယ်လိုက်ပြီ!', '#a5b4fc', 17);
+                        return;
+                    }
+
                     // Hit negative feedback -> Sad emotion & reduced gifts
                     this.combo = 1.0;
                     this.comboTimer = 0;
@@ -800,6 +835,36 @@
                     triggerHaptic([60, 40, 60]);
                     this.spawnBurst(g.x, g.y, '#ef4444', 18);
                     this.addFloatingText(g.x, g.y, '😢 မကောင်းသည့်မှတ်ချက်!', '#fca5a5', 18);
+                    this.updateUI();
+                    return;
+                }
+
+                // Random Lucky Box Mystery Outcome (Zero Diamond or Big Jackpot!)
+                if (g.isLuckyBox) {
+                    const roll = Math.random();
+                    if (roll < 0.35) {
+                        // 0 Diamond empty box
+                        audio.playBomb();
+                        triggerHaptic(35);
+                        this.spawnBurst(g.x, g.y, '#94a3b8', 14);
+                        this.addFloatingText(g.x, g.y, '😅 0 💎 (ဗလာ!)', '#cbd5e1', 20);
+                        this.addChatMessage('ကံစမ်းမဲ', '🎁 ကံစမ်းမဲဘူး ဖွင့်လိုက်ရာ 0 💎 ဗလာဖြစ်သွားပါသည်!', 'text-slate-300');
+                    } else {
+                        // Big Jackpot Prize!
+                        const beautyMult = 1 + (this.upgrades.beauty.level - 1) * 0.25;
+                        const jackpot = Math.round((45 + Math.random() * 110) * beautyMult);
+                        this.diamonds += jackpot;
+                        this.viewers += Math.round(jackpot * 2);
+                        this.xp += Math.round(jackpot * 1.2);
+                        if (this.pkActive) {
+                            this.pkMyScore += jackpot * 5;
+                        }
+                        audio.playUpgrade();
+                        triggerHaptic([30, 40, 50]);
+                        this.spawnBurst(g.x, g.y, '#fde047', 26);
+                        this.addFloatingText(g.x, g.y, `🎉 JACKPOT +${jackpot} 💎!`, '#fde047', 24);
+                        this.addChatMessage('ကံစမ်းမဲ', `🎊 Lucky Box မှ ဆုကြီး +${jackpot} 💎 ပေါက်ပါပြီ!`, 'text-amber-300 font-bold');
+                    }
                     this.updateUI();
                     return;
                 }
@@ -835,13 +900,28 @@
             }
 
             /**
-             * PK BATTLE FLOW
+             * PK BATTLE FLOW (Country PK unlocks only at higher levels: LV.4+)
              */
             triggerPKInvite() {
                 if (this.pkActive || this.pkInviteActive) return;
                 this.pkInviteActive = true;
-                this.pkRivalName = RIVAL_STREAMERS[Math.floor(Math.random() * RIVAL_STREAMERS.length)];
-                document.getElementById('invite-rival-name').textContent = this.pkRivalName;
+
+                // Country PK only appears once player reaches Level 4 or higher
+                this.isCountryPK = this.starLevel >= 4 && Math.random() < 0.55;
+
+                if (this.isCountryPK) {
+                    const country = COUNTRY_RIVALS[Math.floor(Math.random() * COUNTRY_RIVALS.length)];
+                    this.pkRivalName = country.name;
+                    document.getElementById('pk-invite-tag').textContent = '🌍 နိုင်ငံတကာ COUNTRY PK စိန်ခေါ်မှု!';
+                    document.getElementById('invite-rival-name').textContent = `🇲🇲 မြန်မာ VS ${this.pkRivalName}`;
+                    document.getElementById('pk-invite-desc').innerHTML = 'နိုင်ငံကိုယ်စားပြု <strong>စက္ကန့် ၃၀ PK ပွဲကြီး</strong>! အနိုင်ရပါက စိန်ဆုကြီးများ ရရှိပါမည်!';
+                } else {
+                    this.pkRivalName = RIVAL_STREAMERS[Math.floor(Math.random() * RIVAL_STREAMERS.length)];
+                    document.getElementById('pk-invite-tag').textContent = '⚔️ PK စိန်ခေါ်မှု ရောက်လာပါပြီ!';
+                    document.getElementById('invite-rival-name').textContent = this.pkRivalName;
+                    document.getElementById('pk-invite-desc').innerHTML = 'လက်ခံပါက <strong>စက္ကန့် ၂၀ လက်ဆောင်မိုးကြီး</strong> နှင့် အပိုစိန်ဆုများ ရရှိပါမည်!';
+                }
+
                 document.getElementById('pk-invite-modal').classList.remove('hidden');
                 audio.playPKAlert();
                 triggerHaptic([40, 50, 40]);
@@ -853,34 +933,44 @@
                 document.getElementById('pk-invite-modal').classList.add('hidden');
 
                 this.pkActive = true;
-                this.pkTimer = 20;
+                this.pkTimer = this.isCountryPK ? 30 : 20;
                 this.pkMyScore = 0;
                 this.pkRivalScore = 0;
 
-                document.getElementById('pk-my-name').textContent = this.streamerName;
+                document.getElementById('pk-my-name').textContent = this.isCountryPK ? `🇲🇲 ${this.streamerName}` : this.streamerName;
                 document.getElementById('pk-rival-name').textContent = this.pkRivalName;
                 document.getElementById('pk-bar-container').classList.remove('hidden');
-                this.addChatMessage('PK', `🔥 ${this.streamerName} နှင့် ${this.pkRivalName} တို့ PK စတင်ပါပြီ! လက်ဆောင်မိုးကြီး ရွာသွန်းနေပါပြီ!`, 'text-amber-300 font-bold');
+
+                const announce = this.isCountryPK
+                    ? `🌍 နိုင်ငံတကာ PK: 🇲🇲 မြန်မာ (${this.streamerName}) နှင့် ${this.pkRivalName} တို့ စတင်ပါပြီ!`
+                    : `🔥 ${this.streamerName} နှင့် ${this.pkRivalName} တို့ PK စတင်ပါပြီ!`;
+                this.addChatMessage('PK', announce, 'text-amber-300 font-bold');
                 this.updateUI();
             }
 
             declinePK() {
                 this.pkInviteActive = false;
-                this.pkCooldown = 25;
+                this.isCountryPK = false;
+                this.pkCooldown = 26;
                 document.getElementById('pk-invite-modal').classList.add('hidden');
             }
 
             finishPK() {
+                const wasCountry = this.isCountryPK;
                 this.pkActive = false;
-                this.pkCooldown = 28;
+                this.isCountryPK = false;
+                this.pkCooldown = 30;
                 document.getElementById('pk-bar-container').classList.add('hidden');
 
                 const won = this.pkMyScore >= this.pkRivalScore;
-                const bonusDiamonds = won ? (35 + this.starLevel * 12) : 10;
+                const mult = wasCountry ? 2.5 : 1.0;
+                const bonusDiamonds = Math.round((won ? (35 + this.starLevel * 12) : 10) * mult);
                 this.diamonds += bonusDiamonds;
 
-                document.getElementById('pk-result-emoji').textContent = won ? '🏆' : '💪';
-                document.getElementById('pk-result-title').textContent = won ? 'PK အနိုင်ရရှိပါပြီ!' : 'PK ပြီးဆုံးသွားပါပြီ!';
+                document.getElementById('pk-result-emoji').textContent = won ? (wasCountry ? '🌍🏆' : '🏆') : '💪';
+                document.getElementById('pk-result-title').textContent = won
+                    ? (wasCountry ? '🇲🇲 မြန်မာ Country PK အနိုင်ရပြီ!' : 'PK အနိုင်ရရှိပါပြီ!')
+                    : 'PK ပြီးဆုံးသွားပါပြီ!';
                 document.getElementById('pk-result-desc').textContent = won
                     ? `${this.pkRivalName} ကို (${this.pkMyScore.toLocaleString()} - ${this.pkRivalScore.toLocaleString()}) ဖြင့် အနိုင်ရပြီး ဆုလက်ဆောင် +${bonusDiamonds} 💎 ရရှိပါသည်!`
                     : `${this.pkRivalName} က အနိုင်ရသွားပါသည်။ အားပေးဆု +${bonusDiamonds} 💎 ရရှိပါသည်!`;
@@ -950,8 +1040,27 @@
                 document.getElementById('xp-bar').style.width = `${xpPct}%`;
                 document.getElementById('xp-text').textContent = `${this.xp} / ${this.xpToNext}`;
 
-                // Mood & Combo Badges
+                // Mood & Admin Shield Badges
                 document.getElementById('mood-badge').classList.toggle('hidden', this.sadTimer <= 0);
+
+                // Admin Shield Status & Button
+                const adminBadge = document.getElementById('admin-badge');
+                const adminBtn = document.getElementById('hire-admin-btn');
+                const adminTitle = document.getElementById('admin-btn-title');
+                const adminSub = document.getElementById('admin-btn-sub');
+                if (this.adminTimer > 0) {
+                    adminBadge.classList.remove('hidden');
+                    document.getElementById('admin-timer').textContent = Math.ceil(this.adminTimer);
+                    if (adminBtn) adminBtn.disabled = true;
+                    if (adminTitle) adminTitle.textContent = '🛡️ Admin ကာကွယ်နေ';
+                    if (adminSub) adminSub.textContent = `ကျန်ချိန် ${Math.ceil(this.adminTimer)}s`;
+                } else {
+                    adminBadge.classList.add('hidden');
+                    if (adminBtn) adminBtn.disabled = this.money < this.adminCost;
+                    if (adminTitle) adminTitle.textContent = 'Admin ငှားရန်';
+                    if (adminSub) adminSub.textContent = `30s • 💵$${this.adminCost.toLocaleString()}`;
+                }
+
                 const comboBadge = document.getElementById('combo-badge');
                 if (this.combo > 1.0) {
                     comboBadge.classList.remove('hidden');
@@ -989,7 +1098,8 @@
                 if (this.pkActive) {
                     document.getElementById('pk-my-score').textContent = this.pkMyScore.toLocaleString();
                     document.getElementById('pk-rival-score').textContent = this.pkRivalScore.toLocaleString();
-                    document.getElementById('pk-timer').textContent = Math.max(0, Math.ceil(this.pkTimer));
+                    const modeLabel = this.isCountryPK ? '🌍 COUNTRY PK' : '⚡ PK ပြိုင်ပွဲ';
+                    document.getElementById('pk-mode-badge').innerHTML = `${modeLabel} <span id="pk-timer">${Math.max(0, Math.ceil(this.pkTimer))}</span>s`;
                     const total = this.pkMyScore + this.pkRivalScore;
                     const pct = total === 0 ? 50 : Math.min(92, Math.max(8, (this.pkMyScore / total) * 100));
                     document.getElementById('pk-progress-fill').style.width = `${pct}%`;
@@ -1032,6 +1142,12 @@
                     if (this.sadTimer === 0) this.updateUI();
                 }
 
+                // Room Admin Shield countdown
+                if (this.adminTimer > 0) {
+                    this.adminTimer = Math.max(0, this.adminTimer - dt);
+                    this.updateUI();
+                }
+
                 // Combo decay
                 if (this.combo > 1.0) {
                     this.comboTimer -= dt;
@@ -1041,12 +1157,17 @@
                     }
                 }
 
-                // Gift spawning (Faster during PK Rush, slower when Sad)
+                // Gift spawning: Very slow & sparse at low level, speeding up as Star Level & Room Decor grow
                 this.spawnTimer += dt;
-                const decorSpeedBonus = (this.upgrades.decor.level - 1) * 0.04;
-                let spawnInterval = Math.max(0.32, 0.72 - decorSpeedBonus);
-                if (this.pkActive) spawnInterval = 0.24;
-                else if (this.sadTimer > 0) spawnInterval = 1.15;
+                const levelBonus = (this.starLevel - 1) * 0.14;
+                const decorBonus = (this.upgrades.decor.level - 1) * 0.12;
+                let spawnInterval = Math.max(0.36, 1.55 - levelBonus - decorBonus);
+
+                if (this.pkActive) {
+                    spawnInterval = this.isCountryPK ? 0.22 : 0.28;
+                } else if (this.sadTimer > 0) {
+                    spawnInterval = Math.min(2.2, spawnInterval * 1.45);
+                }
 
                 if (this.spawnTimer >= spawnInterval) {
                     this.spawnTimer = 0;
@@ -1122,8 +1243,10 @@
                 // PK Battle Timer & Rival AI Scoring
                 if (this.pkActive) {
                     this.pkTimer -= dt;
-                    if (Math.random() < dt * 2.4) {
-                        this.pkRivalScore += Math.round((12 + this.starLevel * 6) * (0.7 + Math.random() * 0.9));
+                    const rivalRate = this.isCountryPK ? 3.2 : 2.4;
+                    const rivalScale = this.isCountryPK ? 1.45 : 1.0;
+                    if (Math.random() < dt * rivalRate) {
+                        this.pkRivalScore += Math.round((12 + this.starLevel * 6) * rivalScale * (0.7 + Math.random() * 0.9));
                     }
                     if (this.pkTimer <= 0) {
                         this.finishPK();
@@ -1736,7 +1859,7 @@
                     ctx.fillText(g.emoji, 0, 1);
 
                     // High-contrast pill label below gift/bomb
-                    const labelText = g.isBomb ? 'မကောင်း!' : `+${g.value}💎`;
+                    const labelText = g.isBomb ? 'မကောင်း!' : (g.isLuckyBox ? '? 🎁' : `+${g.value}💎`);
                     ctx.font = '800 11px "Noto Sans Myanmar", "Plus Jakarta Sans", sans-serif';
                     const textW = ctx.measureText(labelText).width;
                     const pillW = textW + 12;
